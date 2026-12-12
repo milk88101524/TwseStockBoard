@@ -86,7 +86,7 @@
 - [ ] 48. 每日成交回應解析成 DTO — `daily trading response is parsed`：Ktor 版 (`4304ad4`, `d94afdb`)，Retrofit 版待做
 - [ ] 49. 月平均回應解析成 DTO — `monthly average response is parsed`：Ktor 版 (`3c9140d`, `4134322`)，Retrofit 版待做
 - [ ] 50. 本益比回應解析成 DTO — `valuations response is parsed`：Ktor 版 (`c6d4f2a`, `bdd30a3`)，Retrofit 版待做
-- [ ] 51. 伺服器回非 2xx（例如 500）：丟出 `IOException` — `server error throws io exception`
+- [ ] 51. 伺服器回非 2xx（例如 500）：丟出 `IOException` — `server error throws io exception`：Ktor 版 (`665f195`, `755a348`)，Retrofit 版待做
 - [ ] 52. 回應不是合法 JSON：丟出 `IOException` — `malformed json throws io exception`
 
 ## UI 測試（不做）
