@@ -20,4 +20,9 @@ class PriceParserTest {
     fun `empty string returns null`() {
         assertNull(PriceParser.parse(""))
     }
+
+    @Test
+    fun `non numeric string returns null`() {
+        assertNull(PriceParser.parse("a"))
+    }
 }
