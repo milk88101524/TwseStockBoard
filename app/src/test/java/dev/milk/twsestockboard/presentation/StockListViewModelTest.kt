@@ -8,6 +8,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import java.io.IOException
 
 class StockListViewModelTest {
     @get:Rule
@@ -35,5 +36,15 @@ class StockListViewModelTest {
             ),
             viewModel.uiState.value,
         )
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `load failure emits error`() = runTest {
+        val viewModel = StockListViewModel(FakeStockRepository(Result.failure(IOException("timeout"))))
+
+        runCurrent()
+
+        assertEquals(StockListUiState.Error, viewModel.uiState.value)
     }
 }
