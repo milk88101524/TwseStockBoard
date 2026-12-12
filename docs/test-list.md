@@ -11,7 +11,7 @@
 
 ## 數值解析 — `PriceParserTest`
 
-- [ ] 1. 一般小數字串解析成數字 — `parses a decimal string`
+- [x] 1. 一般小數字串解析成數字 — `parses a decimal string` (`4f5014e`, `f7646bc`)
 - [ ] 2. 負數字串解析成負數 — `parses a negative decimal string`
 - [ ] 3. 空字串回傳 null，不是 0 — `empty string returns null`
 - [ ] 4. 不是數字的字串回傳 null — `non numeric string returns null`
