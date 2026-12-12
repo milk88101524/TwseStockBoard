@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -65,4 +66,7 @@ dependencies {
 
     // constraintlayout
     implementation(libs.androidx.constraintlayout)
+
+    // serialization
+    implementation(libs.kotlinx.serialization.json)
 }
