@@ -12,7 +12,7 @@
 ## 數值解析 — `PriceParserTest`
 
 - [x] 1. 一般小數字串解析成數字 — `parses a decimal string` (`4f5014e`, `f7646bc`)
-- [ ] 2. 負數字串解析成負數 — `parses a negative decimal string`
+- [x] 2. 負數字串解析成負數 — `parses a negative decimal string`：原本的實作就通過，這個測試把行為固定下來 (`a55b7dd`)
 - [ ] 3. 空字串回傳 null，不是 0 — `empty string returns null`
 - [ ] 4. 不是數字的字串回傳 null — `non numeric string returns null`
 - [ ] 5. 成交股數、成交金額這種大數字不會 overflow — `parses a large integer string without overflow`
