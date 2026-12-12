@@ -19,4 +19,9 @@ class ClosingPriceColorTest {
     fun `closing equal to monthly average is default`() {
         assertEquals(PriceTrend.FLAT, PriceTrend.of(BigDecimal("10.28"), BigDecimal("10.28")))
     }
+
+    @Test
+    fun `closing equal with different scale is default`() {
+        assertEquals(PriceTrend.FLAT, PriceTrend.of(BigDecimal("10.28"), BigDecimal("10.2800")))
+    }
 }
