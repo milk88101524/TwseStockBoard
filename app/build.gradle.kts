@@ -87,4 +87,6 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.kotlinx.serialization)
     testImplementation(libs.okhttp.mockwebserver)
+
+    implementation(libs.androidx.fragment.ktx)
 }
