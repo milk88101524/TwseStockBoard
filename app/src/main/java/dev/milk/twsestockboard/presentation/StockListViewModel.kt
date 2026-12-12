@@ -25,6 +25,9 @@ class StockListViewModel(
                         SortOrder.DESCENDING
                     )
                 }
+                .onFailure {
+                    _uiState.value = StockListUiState.Error
+                }
         }
     }
 }
