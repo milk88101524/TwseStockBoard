@@ -50,8 +50,8 @@
 
 ## Alert 顯示文字 — `ValuationTextTest`
 
-- [ ] 24. 三個值都有時照原值顯示 — `shows all three values`
-- [ ] 25. 本益比為空時顯示 `-` — `missing pe ratio shows a dash`
+- [ ] 24. 數值照原本的小數位數顯示，不用科學記號 — `formats a value as plain text`
+- [ ] 25. 缺值（null）顯示 `-` — `missing value shows a dash`
 - [ ] 26. 殖利率帶 `%` — `dividend yield has a percent sign`
 
 ## Repository — `StockRepositoryTest`（fake API）
