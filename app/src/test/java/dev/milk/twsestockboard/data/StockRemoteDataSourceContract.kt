@@ -36,7 +36,7 @@ abstract class StockRemoteDataSourceContract {
 
         val error = runCatching { dataSource.getDailyTrading() }.exceptionOrNull()
 
-        assertTrue(error is IOException)
+        assertTrue("expected IOException but was $error", error is IOException)
     }
 
     @Test
