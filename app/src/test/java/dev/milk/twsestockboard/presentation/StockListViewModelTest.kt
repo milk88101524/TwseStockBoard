@@ -108,4 +108,23 @@ class StockListViewModelTest {
             viewModel.uiState.value,
         )
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `clicking a stock selects it for the valuation dialog`() = runTest {
+        val viewModel = StockListViewModel(FakeStockRepository(Result.success(listOf(stock()))))
+        runCurrent()
+
+        viewModel.onEvent(StockListEvent.StockClicked(stock()))
+
+        assertEquals(
+            StockListUiState.Success(
+                stocks = listOf(stock()),
+                sortOrder = SortOrder.DESCENDING,
+                selectedStock = stock(),
+            ),
+            viewModel.uiState.value,
+        )
+    }
+
 }

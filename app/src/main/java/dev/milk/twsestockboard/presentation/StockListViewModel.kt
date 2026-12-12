@@ -39,6 +39,8 @@ class StockListViewModel(
                     }
                 }
             }
+
+            is StockListEvent.StockClicked -> {}
         }
     }
 
