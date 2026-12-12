@@ -1,6 +1,7 @@
 package dev.milk.twsestockboard
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
 import java.math.BigDecimal
 
@@ -13,5 +14,10 @@ class PriceParserTest {
     @Test
     fun `parses a negative decimal string`() {
         assertEquals(BigDecimal("-0.9300"), PriceParser.parse("-0.9300"))
+    }
+
+    @Test
+    fun `empty string returns null`() {
+        assertNull(PriceParser.parse(""))
     }
 }
