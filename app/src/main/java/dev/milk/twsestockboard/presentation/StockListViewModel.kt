@@ -17,6 +17,18 @@ class StockListViewModel(
     val uiState: StateFlow<StockListUiState> = _uiState.asStateFlow()
 
     init {
+        load()
+    }
+
+    fun onEvent(event: StockListEvent) {
+        when (event) {
+            StockListEvent.Retry -> load()
+        }
+    }
+
+    private fun load() {
+        _uiState.value = StockListUiState.Loading
+
         viewModelScope.launch {
             repo.getStocks()
                 .onSuccess { stocks ->
@@ -29,9 +41,5 @@ class StockListViewModel(
                     _uiState.value = StockListUiState.Error
                 }
         }
-    }
-
-    fun onEvent(event: StockListEvent) {
-
     }
 }
