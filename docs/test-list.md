@@ -36,7 +36,7 @@
 ## 三份資料合併 — `StockMergeTest`
 
 - [x] 15. 三份都有同一代號：合併成一筆，欄位正確 — `same code in all three sources merges into one stock`：AVG 和 BWIBBU 先用 `associateBy` 轉成 Map，再對 DAY_ALL 查表 (`734d2ca`, `6e90c1e`)
-- [ ] 16. AVG 沒有這個代號：照樣保留，月平均價為空 — `stock without monthly average is kept`
+- [x] 16. AVG 沒有這個代號：照樣保留，月平均價為空 — `stock without monthly average is kept`：原本的實作就通過，兩個變異測試（缺值改成 0、沒有月平均就丟掉）都確認會失敗 (`b535c98`)
 - [ ] 17. BWIBBU 沒有這個代號：照樣保留，估值欄位為空 — `stock without valuation is kept`
 - [ ] 18. 只有 AVG 有的代號（權證）不會出現 — `code only in average source is dropped`
 - [ ] 19. 合併後筆數等於 STOCK_DAY_ALL 的筆數 — `merged size equals daily trading size`
