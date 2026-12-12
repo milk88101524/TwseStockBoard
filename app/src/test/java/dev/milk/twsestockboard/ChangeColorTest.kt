@@ -9,4 +9,9 @@ class ChangeColorTest {
     fun `positive change is red`() {
         assertEquals(PriceTrend.UP, PriceTrend.ofChange(BigDecimal("4.0000")))
     }
+
+    @Test
+    fun `negative change is green`() {
+        assertEquals(PriceTrend.DOWN, PriceTrend.ofChange(BigDecimal("-4.0000")))
+    }
 }
