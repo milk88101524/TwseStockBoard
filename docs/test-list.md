@@ -71,7 +71,7 @@
 
 - [x] 33. 初始狀態是 Loading — `initial state is loading`：建好空殼就綠（初始值只能是 `Loading`），變異測試（`init` 裡改成別的狀態）確認會失敗 (`2cbd65a`)
 - [x] 34. 載入成功：Success，且預設依代號降序 — `load success emits stocks sorted by code descending` (`be2fcc9`, `cde742e`)
-- [ ] 35. 載入失敗：Error — `load failure emits error`
+- [x] 35. 載入失敗：Error — `load failure emits error` (`5a1a9cb`, `bb1c93b`)
 - [ ] 36. 重試：回到 Loading 再重抓 — `retry reloads`
 - [ ] 37. 切換排序：重新排序，不重抓 API — `changing sort reorders without reloading`
 - [ ] 38. 點卡片：state 的 `selectedStock` 變成該檔，Fragment 據此跳 alert — `clicking a stock selects it for the valuation dialog`
