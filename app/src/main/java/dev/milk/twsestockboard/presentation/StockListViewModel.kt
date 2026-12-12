@@ -23,6 +23,7 @@ class StockListViewModel(
     fun onEvent(event: StockListEvent) {
         when (event) {
             StockListEvent.Retry -> load()
+            is StockListEvent.SortSelected -> {}
         }
     }
 

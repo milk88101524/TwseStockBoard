@@ -6,5 +6,9 @@ import dev.milk.twsestockboard.domain.StockRepository
 class FakeStockRepository(
     var result: Result<List<Stock>>
 ): StockRepository {
-    override suspend fun getStocks(): Result<List<Stock>> = result
+    var callCount = 0
+    override suspend fun getStocks(): Result<List<Stock>> {
+        callCount++
+        return result
+    }
 }

@@ -67,4 +67,25 @@ class StockListViewModelTest {
             viewModel.uiState.value,
         )
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `changing sort reorders without reloading`() = runTest {
+        val repository = FakeStockRepository(Result.success(listOf(stock(code = "1101"), stock(code = "2330"))))
+        val viewModel = StockListViewModel(repository)
+        runCurrent()
+
+        viewModel.onEvent(StockListEvent.SortSelected(SortOrder.ASCENDING))
+        runCurrent()
+
+        assertEquals(
+            StockListUiState.Success(
+                stocks = listOf(stock(code = "1101"), stock(code = "2330")),
+                sortOrder = SortOrder.ASCENDING,
+            ),
+            viewModel.uiState.value,
+        )
+        assertEquals(1, repository.callCount)
+    }
+
 }
