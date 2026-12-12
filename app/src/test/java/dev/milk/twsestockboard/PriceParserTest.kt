@@ -1,0 +1,12 @@
+package dev.milk.twsestockboard
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import java.math.BigDecimal
+
+class PriceParserTest {
+    @Test
+    fun `parses a decimal string`() {
+        assertEquals(BigDecimal("10.28"), PriceParser.parse("10.28"))
+    }
+}
