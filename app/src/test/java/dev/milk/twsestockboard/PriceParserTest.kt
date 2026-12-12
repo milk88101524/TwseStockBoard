@@ -9,4 +9,9 @@ class PriceParserTest {
     fun `parses a decimal string`() {
         assertEquals(BigDecimal("10.28"), PriceParser.parse("10.28"))
     }
+
+    @Test
+    fun `parses a negative decimal string`() {
+        assertEquals(BigDecimal("-0.9300"), PriceParser.parse("-0.9300"))
+    }
 }
