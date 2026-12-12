@@ -39,7 +39,7 @@
 - [x] 16. AVG 沒有這個代號：照樣保留，月平均價為空 — `stock without monthly average is kept`：原本的實作就通過，兩個變異測試（缺值改成 0、沒有月平均就丟掉）都確認會失敗 (`b535c98`)
 - [x] 17. BWIBBU 沒有這個代號：照樣保留，估值欄位為空 — `stock without valuation is kept`：原本的實作就通過，兩個變異測試（缺值改成 0、沒有估值就丟掉）都確認會失敗 (`226330c`)
 - [x] 18. 只有 AVG 有的代號（權證）不會出現 — `code only in average source is dropped`：AVG 放 2330 和一檔權證；原本的實作就通過，變異測試（把 AVG 的代號也加進結果）確認只有這項失敗 (`ed3151f`)
-- [ ] 19. 合併後筆數等於 STOCK_DAY_ALL 的筆數 — `merged size equals daily trading size`
+- [x] 19. 合併後筆數等於 STOCK_DAY_ALL 的筆數 — `merged size equals daily trading size`：兩檔股票、AVG 順序與 DAY_ALL 相反，同時驗證筆數、順序，以及每一檔用代號拿到自己的月平均價；原本的實作就通過，變異測試（改用索引對應）確認只有這項失敗 (`87c4033`)
 
 ## 排序 — `StockSortTest`
 
