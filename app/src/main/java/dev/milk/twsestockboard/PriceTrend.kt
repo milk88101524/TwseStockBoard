@@ -7,7 +7,11 @@ enum class PriceTrend {
 
     companion object {
         fun of(current: BigDecimal?, reference: BigDecimal?): PriceTrend {
-            return if (current!! > reference) UP else if (current < reference) DOWN else FLAT
+            return if (current != null) {
+                if (current > reference) UP else if (current < reference) DOWN else FLAT
+            } else {
+                FLAT
+            }
         }
     }
 }
