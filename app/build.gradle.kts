@@ -69,4 +69,6 @@ dependencies {
 
     // serialization
     implementation(libs.kotlinx.serialization.json)
+
+    testImplementation(libs.kotlinx.coroutines.test)
 }
