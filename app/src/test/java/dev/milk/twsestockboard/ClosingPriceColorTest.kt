@@ -24,4 +24,9 @@ class ClosingPriceColorTest {
     fun `closing equal with different scale is default`() {
         assertEquals(PriceTrend.FLAT, PriceTrend.of(BigDecimal("10.28"), BigDecimal("10.2800")))
     }
+
+    @Test
+    fun `missing closing price is default`() {
+        assertEquals(PriceTrend.FLAT, PriceTrend.of(null, BigDecimal("10.2800")))
+    }
 }
