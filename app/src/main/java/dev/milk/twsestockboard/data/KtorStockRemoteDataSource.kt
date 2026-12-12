@@ -7,6 +7,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.plugins.HttpResponseValidator
+import io.ktor.serialization.ContentConvertException
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
 import io.ktor.http.isSuccess
@@ -26,6 +27,10 @@ class KtorStockRemoteDataSource(engine: HttpClientEngine) : StockRemoteDataSourc
         HttpResponseValidator {
             validateResponse { response ->
                 if (!response.status.isSuccess()) throw IOException("HTTP ${response.status}")
+            }
+
+            handleResponseExceptionWithRequest { cause, _ ->
+                if (cause is ContentConvertException) throw IOException(cause)
             }
         }
     }
