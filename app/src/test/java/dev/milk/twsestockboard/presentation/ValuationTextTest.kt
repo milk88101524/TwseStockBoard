@@ -9,4 +9,9 @@ class ValuationTextTest {
     fun `formats a value as plain text`() {
         assertEquals("25.30", ValuationFormatter.format(BigDecimal("25.30")))
     }
+
+    @Test
+    fun `missing value shows a dash`() {
+        assertEquals("-", ValuationFormatter.format(null))
+    }
 }
