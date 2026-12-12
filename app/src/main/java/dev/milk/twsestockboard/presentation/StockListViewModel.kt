@@ -1,14 +1,30 @@
 package dev.milk.twsestockboard.presentation
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dev.milk.twsestockboard.domain.SortOrder
 import dev.milk.twsestockboard.domain.StockRepository
+import dev.milk.twsestockboard.domain.StockSorter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 class StockListViewModel(
     private val repo: StockRepository
-): ViewModel() {
+) : ViewModel() {
     private val _uiState = MutableStateFlow<StockListUiState>(StockListUiState.Loading)
     val uiState: StateFlow<StockListUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            repo.getStocks()
+                .onSuccess { stocks ->
+                    _uiState.value = StockListUiState.Success(
+                        StockSorter.sort(stocks, SortOrder.DESCENDING),
+                        SortOrder.DESCENDING
+                    )
+                }
+        }
+    }
 }
