@@ -30,7 +30,7 @@
 
 - [x] 11. 正值是紅色 — `positive change is red`：新增 `PriceTrend.ofChange`，跟 0 比 (`5ce6a25`, `ac43fc3`)
 - [x] 12. 負值是綠色 — `negative change is green`：原本的實作就通過，變異測試（漏掉跌的分支）確認會失敗 (`01161d6`)
-- [ ] 13. `"0.0000"` 是預設色 — `zero change is default`
+- [x] 13. `"0.0000"` 是預設色 — `zero change is default`：原本的實作就通過，變異測試（平盤當成漲）確認只有這項失敗 (`b679a5a`)
 - [ ] 14. 空字串是預設色 — `missing change is default`
 
 ## 三份資料合併 — `StockMergeTest`
