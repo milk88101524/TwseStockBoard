@@ -1,4 +1,4 @@
-package dev.milk.twsestockboard
+package dev.milk.twsestockboard.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

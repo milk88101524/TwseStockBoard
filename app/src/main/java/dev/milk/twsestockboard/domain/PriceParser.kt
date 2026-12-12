@@ -1,4 +1,4 @@
-package dev.milk.twsestockboard
+package dev.milk.twsestockboard.domain
 
 import java.math.BigDecimal
 
