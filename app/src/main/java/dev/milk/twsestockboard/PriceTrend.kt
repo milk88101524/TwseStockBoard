@@ -16,6 +16,6 @@ enum class PriceTrend {
             }
         }
 
-        fun ofChange(change: BigDecimal): PriceTrend = FLAT
+        fun ofChange(change: BigDecimal): PriceTrend = of(change, BigDecimal.ZERO)
     }
 }
