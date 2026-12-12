@@ -46,4 +46,6 @@
     <color name="md_theme_surfaceContainer">#1D2024</color>
     <color name="md_theme_surfaceContainerHigh">#282A2F</color>
     <color name="md_theme_surfaceContainerHighest">#33353A</color>
+    <color name="price_up">#FF6B6B</color>
+    <color name="price_down">#66BB6A</color>
 </resources>
