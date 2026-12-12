@@ -19,4 +19,9 @@ class ChangeColorTest {
     fun `zero change is default`() {
         assertEquals(PriceTrend.FLAT, PriceTrend.ofChange(BigDecimal("0.0000")))
     }
+
+    @Test
+    fun `missing change is default`() {
+        assertEquals(PriceTrend.FLAT, PriceTrend.ofChange(null))
+    }
 }
