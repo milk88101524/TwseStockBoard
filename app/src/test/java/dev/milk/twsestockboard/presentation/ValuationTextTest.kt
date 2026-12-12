@@ -14,4 +14,9 @@ class ValuationTextTest {
     fun `missing value shows a dash`() {
         assertEquals("-", ValuationFormatter.format(null))
     }
+
+    @Test
+    fun `dividend yield has a percent sign`() {
+        assertEquals("1.70%", ValuationFormatter.formatPercent(BigDecimal("1.70")))
+    }
 }

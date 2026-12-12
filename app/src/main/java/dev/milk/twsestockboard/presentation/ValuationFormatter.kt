@@ -4,4 +4,5 @@ import java.math.BigDecimal
 
 object ValuationFormatter {
     fun format(value: BigDecimal?): String = value?.toPlainString() ?: "-"
+    fun formatPercent(value: BigDecimal): String = ""
 }
