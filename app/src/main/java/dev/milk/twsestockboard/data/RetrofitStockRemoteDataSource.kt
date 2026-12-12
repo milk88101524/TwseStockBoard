@@ -3,20 +3,22 @@ package dev.milk.twsestockboard.data
 import dev.milk.twsestockboard.data.dto.StockDayAvgDto
 import dev.milk.twsestockboard.data.dto.StockDayDto
 import dev.milk.twsestockboard.data.dto.ValuationDto
+import okhttp3.MediaType.Companion.toMediaType
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 class RetrofitStockRemoteDataSource(
     baseUrl: String,
-): StockRemoteDataSource {
-    override suspend fun getDailyTrading(): List<StockDayDto> {
-        return emptyList()
-    }
+) : StockRemoteDataSource {
+    private val service = Retrofit.Builder()
+        .baseUrl(baseUrl)
+        .addConverterFactory(stockJson.asConverterFactory("application/json".toMediaType()))
+        .build()
+        .create(TwseService::class.java)
 
-    override suspend fun getMonthlyAverage(): List<StockDayAvgDto> {
-        return emptyList()
-    }
+    override suspend fun getDailyTrading(): List<StockDayDto> = service.getDailyTrading()
 
-    override suspend fun getValuations(): List<ValuationDto> {
-        return emptyList()
-    }
+    override suspend fun getMonthlyAverage(): List<StockDayAvgDto> = service.getMonthlyAverage()
 
+    override suspend fun getValuations(): List<ValuationDto> = service.getValuations()
 }
