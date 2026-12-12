@@ -15,7 +15,7 @@
 - [x] 2. 負數字串解析成負數 — `parses a negative decimal string`：原本的實作就通過，這個測試把行為固定下來 (`a55b7dd`)
 - [x] 3. 空字串回傳 null，不是 0 — `empty string returns null` (`9c44be5`, `22d20cb`)
 - [x] 4. 不是數字的字串回傳 null — `non numeric string returns null`：改用 `toBigDecimalOrNull()`，第 3 項的 `isEmpty()` 判斷一併拿掉 (`a70b9d4`, `99b4757`)
-- [ ] 5. 成交股數、成交金額這種大數字不會 overflow — `parses a large integer string without overflow`
+- [x] 5. 成交股數、成交金額這種大數字不會 overflow — `parses a large integer string without overflow`：用台積電成交金額 `80230835936`（超過 Int 上限）；原本的實作就通過，變異測試（先轉 Int）確認會失敗 (`198f8a5`)
 
 ## 顏色規則：收盤價 vs 月平均價 — `ClosingPriceColorTest`
 
