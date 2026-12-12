@@ -39,6 +39,30 @@ class StockMergeTest {
         assertEquals(listOf(expected), result)
     }
 
+    @Test
+    fun `stock without monthly average is kept`() {
+        val result = StockMerger.merge(listOf(dayDto()), emptyList(), listOf(valuationDto()))
+
+        val expected = Stock(
+            code = "2330",
+            name = "台積電",
+            tradeVolume = BigDecimal("75500000"),
+            tradeValue = BigDecimal("80230835936"),
+            openingPrice = BigDecimal("1055.00"),
+            highestPrice = BigDecimal("1065.00"),
+            lowestPrice = BigDecimal("1050.00"),
+            closingPrice = BigDecimal("1060.00"),
+            change = BigDecimal("5.0000"),
+            transaction = BigDecimal("100000"),
+            monthlyAveragePrice = null,
+            peRatio = BigDecimal("25.30"),
+            dividendYield = BigDecimal("1.70"),
+            pbRatio = BigDecimal("7.20"),
+            date = "1151212",
+        )
+        assertEquals(listOf(expected), result)
+    }
+
     private fun dayDto(
         date: String = "1151212",
         code: String = "2330",
