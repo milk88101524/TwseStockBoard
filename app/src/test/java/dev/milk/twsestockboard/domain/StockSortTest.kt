@@ -21,4 +21,13 @@ class StockSortTest {
 
         assertEquals(listOf("00400A", "0050", "2330"), result.map { it.code })
     }
+
+    @Test
+    fun `sorting does not mutate the original list`() {
+        val stocks = mutableListOf(stock(code = "0050"), stock(code = "2330"), stock(code = "00400A"))
+
+        StockSorter.sort(stocks, SortOrder.DESCENDING)
+
+        assertEquals(listOf("0050", "2330", "00400A"), stocks.map { it.code })
+    }
 }
