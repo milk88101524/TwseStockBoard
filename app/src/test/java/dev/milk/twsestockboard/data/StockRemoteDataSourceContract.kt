@@ -38,4 +38,13 @@ abstract class StockRemoteDataSourceContract {
 
         assertTrue(error is IOException)
     }
+
+    @Test
+    fun `malformed json throws io exception`() = runTest {
+        val dataSource = createDataSource("/exchangeReport/STOCK_DAY_ALL", 200, "not json")
+
+        val error = runCatching { dataSource.getDailyTrading() }.exceptionOrNull()
+
+        assertTrue("expected IOException but was $error", error is IOException)
+    }
 }
