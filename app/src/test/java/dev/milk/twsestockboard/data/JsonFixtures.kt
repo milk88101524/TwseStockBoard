@@ -28,3 +28,16 @@ val MONTHLY_AVERAGE_JSON = """
         }
       ]
   """.trimIndent()
+
+val VALUATIONS_JSON = """
+    [
+    {
+      "Date": "1151212",
+      "Code": "2330",
+      "Name": "台積電",
+      "PEratio": "25.30",
+      "DividendYield": "1.70",
+      "PBratio": "7.20"
+    }
+  ]
+""".trimIndent()

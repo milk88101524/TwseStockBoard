@@ -20,4 +20,11 @@ abstract class StockRemoteDataSourceContract {
 
         assertEquals(listOf(avgDto()), dataSource.getMonthlyAverage())
     }
+
+    @Test
+    fun `valuations response is parsed`() = runTest {
+        val dataSource = createDataSource("/exchangeReport/BWIBBU_ALL", 200, VALUATIONS_JSON)
+
+        assertEquals(listOf(valuationDto()), dataSource.getValuations())
+    }
 }
