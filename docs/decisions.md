@@ -1,0 +1,35 @@
+# Decisions
+
+做決定的當下寫下來：決定了什麼、為什麼、放棄了什麼。
+
+## 2026-12-12 UI 用 XML + ViewBinding，一個 Fragment；Compose 只用在客製化元件
+
+考題規範要求 XML 刻 UI，所以畫面用 XML + ViewBinding，`MainActivity` 只放一個 `FragmentContainerView`，畫面放在 `StockListFragment`。Compose 的設定保留，之後用 `ComposeView` 嵌入客製化元件拿加分。不用 Data Binding：狀態用 StateFlow 在 Kotlin 裡收集就夠了，邏輯留在 Kotlin 比較好測。放棄：Data Binding 在 XML 裡直接綁資料的寫法。
+
+## 2026-12-12 數值解析成 BigDecimal，保留原本的小數位數，比較一律用 compareTo
+
+API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNull()` 解析，缺值或格式錯誤回傳 `null`，不是 0。保留原本的小數位數（`"-0.9300"` 不會變成 `-0.93`），比大小用 `compareTo`（Kotlin 的 `>`、`<`），所以 `10.28` 和 `10.2800` 判定相等。顯示的格式另外處理。放棄：`Double` 寫起來比較簡單，但有浮點誤差。
+
+## 2026-12-12 顏色規則回傳漲跌平，不回傳顏色；相等或缺值是預設色
+
+`PriceTrend` 只有 `UP`、`DOWN`、`FLAT`，紅綠的對應交給 UI。這樣規則可以在 JVM 上測，也不綁死「漲是紅色」這個台灣的慣例。收盤價與月平均價、漲跌價差與 0，兩個規則共用 `PriceTrend.of`。相等或任一邊缺值都是 `FLAT`（考題沒規定）。放棄：直接回傳顏色資源，少一層對應。
+
+## 2026-12-12 不做 local first
+
+三支 API 都是每日一份的快照，只讀不寫，一天更新一次。考題也沒有要求離線。螢幕轉向不重抓靠 ViewModel，沒網路時顯示錯誤和重試。放棄：離線時還能看到上次的資料。
+
+## 2026-12-12 合併放在 data 層，直接從 DTO 合併；以 STOCK_DAY_ALL 為主體
+
+`StockMerger` 把三個 DTO 的 list 合併成 `List<Stock>`：以 STOCK_DAY_ALL 為主體，AVG 和 BWIBBU 先用 `associateBy` 轉成 Map 再用代號查表（AVG 有兩萬多筆，不用 `find` 逐筆找）。收盤價用 STOCK_DAY_ALL 的；只在 AVG 出現的代號（權證）丟掉；找不到月平均價或估值時，那幾個欄位是 `null`。DTO 不會離開 data 層。放棄：先把三個 DTO 各自轉成 domain model 再合併，層次更純，但要多三個 model 和 mapper。
+
+## 2026-12-12 代號用字串排序
+
+代號有英數混合（`00400A`），轉數字會失敗。用字串比較，順序固定：`00400A` < `0050` < `2330`。排序只做代號的升序和降序，照考題的範例圖，預設降序。放棄：依數值排序。
+
+## 2026-12-12 不寫自動化 UI 測試
+
+判斷邏輯都放在 domain 和 ViewModel，用單元測試涵蓋；畫面改成在錄製操作影片時逐項手動確認。放棄：用 Espresso 自動驗證畫面，成本高，能多抓到的錯誤少。
+
+## 2026-12-12 Repository 回傳 Result；任何一支 API 失敗就整個失敗
+
+`StockRepository.getStocks()` 回傳 `Result<List<Stock>>`，從型別就看得出可能失敗，ViewModel 不會忘了處理。只 catch 預期的錯誤（例如 `IOException`），不用 `runCatching` 包整段，以免把 coroutine 的取消也當成失敗。三支 API 任何一支失敗就回傳失敗，使用者看到的資料要嘛完整，要嘛是錯誤加重試。Repository 依賴 data 層的 `StockRemoteDataSource` 介面，測試用 Fake。放棄：AVG 或 BWIBBU 失敗時照樣顯示列表、缺的欄位顯示 `-`，體驗較好但要多寫測試，之後有時間再考慮。
