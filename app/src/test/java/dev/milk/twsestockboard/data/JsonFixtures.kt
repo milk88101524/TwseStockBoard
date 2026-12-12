@@ -17,3 +17,14 @@ val DAILY_TRADING_JSON = """
                 }
               ]
           """.trimIndent()
+val MONTHLY_AVERAGE_JSON = """
+      [
+        {
+          "Date": "1151212",
+          "Code": "2330",
+          "Name": "台積電",
+          "ClosingPrice": "1060.00",
+          "MonthlyAveragePrice": "1040.50"
+        }
+      ]
+  """.trimIndent()
