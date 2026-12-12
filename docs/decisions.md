@@ -58,3 +58,7 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 
 查過原始碼：Ktor 的逾時 `HttpRequestTimeoutException` 是 `IOException`，但 HTTP 錯誤 `ResponseException` 繼承 `IllegalStateException`（而且預設 `expectSuccess = false` 根本不會丟），JSON 錯誤 `JsonConvertException` 繼承 `Exception`；Retrofit 的 `HttpException` 繼承 `RuntimeException`，kotlinx.serialization 解析失敗丟的是 `SerializationException`。這些都不是 `IOException`，Repository 接不到，App 會直接 crash。所以由 data source 把「非 2xx」和「JSON 解析失敗」轉成 `IOException`，Repository 維持只 catch `IOException`，`CancellationException` 照樣往外丟。放棄：Repository 改成 catch `Exception`，比較省事，但會把取消和程式錯誤一起吃掉，也違反第 29 項的測試。
 
+
+## 2026-12-13 手動 DI，不用 Hilt 或 Koin
+
+依賴由一個 `AppContainer` 建立（data source → `StockRepositoryImpl`），由 `Application` 的子類別持有一份、整個 App 共用；ViewModel 用 lifecycle 內建的 `viewModelFactory { initializer { } }` 建立，`SavedStateHandle` 由 `createSavedStateHandle()` 取得。為什麼：整個 App 只有一條依賴鏈、一個 ViewModel、一個畫面，手動組裝大約十幾行，打開一個檔案就看得到全部；Ktor 換成 Retrofit 只改 `AppContainer` 的一行，抽換的效果最清楚；依賴缺了會在編譯時發現；測試本來就是直接建立物件、傳入 Fake，不經過 DI 框架。Basket 也沒有用 DI 框架。放棄：Hilt（要加 KSP 或 kapt 和 Gradle plugin，Application、Activity、Fragment 都要加註解，build 變慢，在一個畫面的 App 是過度設計；但它是業界常見的做法，畫面和依賴變多時再換）；Koin（依賴缺了要到執行時才會 crash）。
