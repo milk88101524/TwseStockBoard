@@ -73,7 +73,7 @@
 - [x] 34. 載入成功：Success，且預設依代號降序 — `load success emits stocks sorted by code descending` (`be2fcc9`, `cde742e`)
 - [x] 35. 載入失敗：Error — `load failure emits error` (`5a1a9cb`, `bb1c93b`)
 - [x] 36. 重試：回到 Loading 再重抓 — `retry reloads` (`1f72c2d`, `18792de`)
-- [ ] 37. 切換排序：重新排序，不重抓 API — `changing sort reorders without reloading`
+- [x] 37. 切換排序：重新排序，不重抓 API — `changing sort reorders without reloading` (`b6899b3`, `9e326c7`)
 - [ ] 38. 點卡片：state 的 `selectedStock` 變成該檔，Fragment 據此跳 alert — `clicking a stock selects it for the valuation dialog`
 - [ ] 39. 關掉 alert：`onValuationDismissed()` 把 `selectedStock` 清成 null，其餘 state 不變 — `dismissing the valuation clears it`（原本是「事件只消費一次」，改成放在 state，見 decisions）
 - [ ] 40. 程序被回收後排序保留（SavedStateHandle）— `sort order survives process recreation`（單純轉向由 `ViewModel` 本身保留，不用另外測）
