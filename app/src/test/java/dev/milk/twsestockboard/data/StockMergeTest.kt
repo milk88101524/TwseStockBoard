@@ -47,6 +47,28 @@ class StockMergeTest {
         assertEquals(listOf(expected), result)
     }
 
+    @Test
+    fun `merged size equals daily trading size`() {
+        val dayAll = listOf(
+            dayDto(code = "2330", name = "台積電"),
+            dayDto(code = "2317", name = "鴻海"),
+        )
+        val avgAll = listOf(
+            avgDto(code = "2317", name = "鴻海", monthlyAveragePrice = "200.50"),     // 故意跟 DAY_ALL 順序相反
+            avgDto(code = "2330", name = "台積電", monthlyAveragePrice = "1040.50"),
+        )
+
+        val result = StockMerger.merge(dayAll, avgAll, emptyList())
+
+        val expected = listOf(
+            expectedStock(code = "2330", name = "台積電", monthlyAveragePrice = BigDecimal("1040.50"),
+                peRatio = null, dividendYield = null, pbRatio = null),
+            expectedStock(code = "2317", name = "鴻海", monthlyAveragePrice = BigDecimal("200.50"),
+                peRatio = null, dividendYield = null, pbRatio = null),
+        )
+        assertEquals(expected, result)
+    }
+
     private fun dayDto(
         date: String = "1151212",
         code: String = "2330",
