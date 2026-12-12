@@ -33,6 +33,7 @@ android {
     }
     buildFeatures {
         compose = true
+        viewBinding = true
     }
 }
 
@@ -52,4 +53,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // appcompat
+    implementation(libs.androidx.appcompat)
+
+    // material
+    implementation(libs.material)
+
+    // recyclerview
+    implementation(libs.androidx.recyclerview)
+
+    // constraintlayout
+    implementation(libs.androidx.constraintlayout)
 }
