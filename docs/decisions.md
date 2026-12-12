@@ -40,7 +40,7 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 
 ## 2026-12-12 本益比 alert 放在 state，不用一次性事件
 
-點卡片時把 state 的 `selectedStock` 設成那檔股票，Fragment 看到不是 null 就跳 alert；alert 關掉時呼叫 `onValuationDismissed()` 設回 null。跟 Basket 的 `changed` 加 `NoticeDismissed` 同一個做法，也是 Android 官方建議的「UI 事件也是 state」。轉向後 alert 會照樣顯示、不會跳兩次，測試也只要檢查 state。放棄：`Channel` 或 `SharedFlow` 的一次性事件，轉向時可能漏掉或重複，測試也比較麻煩。
+點卡片時把 state 的 `selectedStock` 設成那檔股票，Fragment 看到不是 null 就跳 alert；alert 關掉時送出 `StockListEvent.ValuationDismissed` 設回 null（後來改用單一事件入口，見「ViewModel 用單一事件入口接收操作」）。跟 Basket 的 `changed` 加 `NoticeDismissed` 同一個做法，也是 Android 官方建議的「UI 事件也是 state」。轉向後 alert 會照樣顯示、不會跳兩次，測試也只要檢查 state。放棄：`Channel` 或 `SharedFlow` 的一次性事件，轉向時可能漏掉或重複，測試也比較麻煩。
 
 ## 2026-12-12 UI state 用 sealed interface，不用單一 data class
 
