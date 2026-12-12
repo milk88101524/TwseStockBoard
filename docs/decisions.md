@@ -52,7 +52,7 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 
 ## 2026-12-13 Ktor 和 Retrofit 都實作 `StockRemoteDataSource`，用合約測試證明可以互換
 
-`KtorStockRemoteDataSource` 和 `RetrofitStockRemoteDataSource` 都實作 `StockRemoteDataSource`，App 預設用 Ktor，換成 Retrofit 只要改建立依賴的那一行，Repository 以上都不用動。兩個實作共用一組合約測試（abstract class），Ktor 用 `MockEngine`、Retrofit 用 OkHttp 的 `MockWebServer` 提供假回應，同一組測試都要通過，以此證明行為一致、可以互換。預設選 Ktor：原生支援 coroutines 和 kotlinx.serialization，可以直接用現有的 `stockJson`。版本：Ktor 3.3.3（3.4 以後需要 Kotlin 2.3，專案是 2.2.10；3.3.3 用的 kotlinx.serialization 是 1.9.0，跟專案一致），Retrofit 3.0.0。放棄：只選一個，比較少程式碼，但看不出抽換的效果；用 build flavor 或設定畫面切換，屬於過度設計。
+`KtorStockRemoteDataSource` 和 `RetrofitStockRemoteDataSource` 都實作 `StockRemoteDataSource`，App 預設用 Ktor，換成 Retrofit 只要改建立依賴的那一行，Repository 以上都不用動。兩個實作共用一組合約測試（abstract class），Ktor 用 `MockEngine`、Retrofit 用 OkHttp 的 `MockWebServer` 提供假回應，同一組測試都要通過，以此證明行為一致、可以互換。預設選 Ktor：原生支援 coroutines 和 kotlinx.serialization，可以直接用現有的 `stockJson`。版本：Ktor 3.3.3（3.4 以後需要 Kotlin 2.3，專案是 2.2.10；3.3.3 用的 kotlinx.serialization 是 1.9.0，跟專案一致），Retrofit 3.0.0。網路底層：Retrofit 用 OkHttp 4.12.0（Retrofit 3.0.0 本身依賴的版本），Ktor 用自己的 CIO engine，兩個實作連底層都不同；Ktor 如果用 OkHttp engine，會把 OkHttp 拉到 5.2.1，Retrofit 也被迫跟著升級，CIO 不依賴 OkHttp，各用各的版本、沒有衝突，TWSE 的 API 用 CIO 支援的 HTTP/1.1 就夠。放棄：只選一個，比較少程式碼，但看不出抽換的效果；用 build flavor 或設定畫面切換，屬於過度設計。
 
 ## 2026-12-13 HTTP 錯誤和 JSON 格式錯誤在 data source 轉成 `IOException`
 
