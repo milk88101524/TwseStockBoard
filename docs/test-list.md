@@ -58,7 +58,7 @@
 ## Repository — `StockRepositoryTest`（fake API）
 
 - [x] 27. 三支 API 都成功：回傳合併好的清單 — `all three calls succeed returns merged stocks` (`accfd93`, `65d922d`)
-- [ ] 28. 其中一支丟出 `IOException`（含沒網路、timeout）：回傳 `Result.failure` — `one call fails returns failure`
+- [x] 28. 其中一支丟出 `IOException`（含沒網路、timeout）：回傳 `Result.failure` — `one call fails returns failure` (`cd0264d`, `a8c0a47`)
 - [ ] 29. coroutine 被取消：`CancellationException` 往外丟，不變成 `Result.failure` — `cancellation is not turned into failure`（原本的「沒網路或 timeout」已由第 28 項涵蓋，因為它們都是 `IOException`）
 - [ ] 30. 三支都回空陣列：回傳空清單 — `empty responses return an empty list`
 
