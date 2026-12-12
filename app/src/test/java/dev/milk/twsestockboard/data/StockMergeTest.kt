@@ -11,40 +11,9 @@ import java.math.BigDecimal
 class StockMergeTest {
     @Test
     fun `same code in all three sources merges into one stock`() {
-        val dayAll = listOf(
-            StockDayDto(
-                code = "2330",
-                name = "台積電",
-                tradeVolume = "75500000",
-                tradeValue = "80230835936",
-                openingPrice = "1055.00",
-                highestPrice = "1065.00",
-                lowestPrice = "1050.00",
-                closingPrice = "1060.00",
-                change = "5.0000",
-                transaction = "100000",
-                date = "1151212"
-            )
-        )
-        val avgAll = listOf(
-            StockDayAvgDto(
-                code = "2330",
-                name = "台積電",
-                closingPrice = "1060.00",
-                monthlyAveragePrice = "1040.50",
-                date = "1151212"
-            )
-        )
-        val valuations = listOf(
-            ValuationDto(
-                code = "2330",
-                name = "台積電",
-                peRatio = "25.30",
-                dividendYield = "1.70",
-                pbRatio = "7.20",
-                date = "1151212"
-            )
-        )
+        val dayAll = listOf(dayDto())
+        val avgAll = listOf(avgDto())
+        val valuations = listOf(valuationDto())
 
         // When
         val result = StockMerger.merge(dayAll, avgAll, valuations)
@@ -69,4 +38,60 @@ class StockMergeTest {
         )
         assertEquals(listOf(expected), result)
     }
+
+    private fun dayDto(
+        date: String = "1151212",
+        code: String = "2330",
+        name: String = "台積電",
+        tradeVolume: String = "75500000",
+        tradeValue: String = "80230835936",
+        openingPrice: String = "1055.00",
+        highestPrice: String = "1065.00",
+        lowestPrice: String = "1050.00",
+        closingPrice: String = "1060.00",
+        change: String = "5.0000",
+        transaction: String = "100000",
+    ) = StockDayDto(
+        date = date,
+        code = code,
+        name = name,
+        tradeVolume = tradeVolume,
+        tradeValue = tradeValue,
+        openingPrice = openingPrice,
+        highestPrice = highestPrice,
+        lowestPrice = lowestPrice,
+        closingPrice = closingPrice,
+        change = change,
+        transaction = transaction,
+    )
+
+    private fun avgDto(
+        date: String = "1151212",
+        code: String = "2330",
+        name: String = "台積電",
+        closingPrice: String = "1060.00",
+        monthlyAveragePrice: String = "1040.50",
+    ) = StockDayAvgDto(
+        date = date,
+        code = code,
+        name = name,
+        closingPrice = closingPrice,
+        monthlyAveragePrice = monthlyAveragePrice
+    )
+
+    private fun valuationDto(
+        date: String = "1151212",
+        code: String = "2330",
+        name: String = "台積電",
+        peRatio: String = "25.30",
+        dividendYield: String = "1.70",
+        pbRatio: String = "7.20",
+    ) = ValuationDto(
+        date = date,
+        code = code,
+        name = name,
+        peRatio = peRatio,
+        dividendYield = dividendYield,
+        pbRatio = pbRatio
+    )
 }
