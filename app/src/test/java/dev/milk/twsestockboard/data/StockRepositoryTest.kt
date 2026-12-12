@@ -1,5 +1,6 @@
 package dev.milk.twsestockboard.data
 
+import dev.milk.twsestockboard.domain.Stock
 import dev.milk.twsestockboard.domain.stock
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -56,5 +57,19 @@ class StockRepositoryTest {
         }
 
         assertTrue(thrown is CancellationException)
+    }
+
+    @Test
+    fun `empty responses return an empty list`() = runTest {
+        val remote = FakeStockRemoteDataSource(
+            emptyList(),
+            emptyList(),
+            emptyList()
+        )
+        val repository = StockRepositoryImpl(remote)
+
+        val result = repository.getStocks()
+
+        assertEquals(Result.success(emptyList<Stock>()), result)
     }
 }
