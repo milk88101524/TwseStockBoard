@@ -2,7 +2,9 @@ package dev.milk.twsestockboard.data
 
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.IOException
 
 abstract class StockRemoteDataSourceContract {
     protected abstract fun createDataSource(path: String, status: Int, body: String): StockRemoteDataSource
@@ -26,5 +28,14 @@ abstract class StockRemoteDataSourceContract {
         val dataSource = createDataSource("/exchangeReport/BWIBBU_ALL", 200, VALUATIONS_JSON)
 
         assertEquals(listOf(valuationDto()), dataSource.getValuations())
+    }
+
+    @Test
+    fun `server error throws io exception`() = runTest {
+        val dataSource = createDataSource("/exchangeReport/STOCK_DAY_ALL", 500, "")
+
+        val error = runCatching { dataSource.getDailyTrading() }.exceptionOrNull()
+
+        assertTrue(error is IOException)
     }
 }
