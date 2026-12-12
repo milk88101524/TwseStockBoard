@@ -95,6 +95,6 @@
 
 ## 待決定（決定後寫進 decisions.md，再回來改對應的測試）
 
-- 開盤價要不要上色：範例圖是綠色，但文字規格沒寫；如果要上色，要先決定跟什麼比
+（目前沒有）
 
-已決定（見 `docs/decisions.md`）：相等或缺值用預設色、排序只做代號升序／降序、任何一支 API 失敗就整個失敗、代號用字串排序、HTTP 錯誤和 JSON 格式錯誤在 data source 轉成 `IOException`。
+已決定（見 `docs/decisions.md`）：相等或缺值用預設色、排序只做代號升序／降序、任何一支 API 失敗就整個失敗、代號用字串排序、HTTP 錯誤和 JSON 格式錯誤在 data source 轉成 `IOException`、開盤價不上色。
