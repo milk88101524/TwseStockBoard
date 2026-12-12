@@ -79,6 +79,16 @@
 - [x] 39. 關掉 alert：`ValuationDismissed` 事件把 `selectedStock` 清成 null，其餘 state 不變 — `dismissing the valuation clears it`（原本是「事件只消費一次」，改成放在 state，見 decisions） (`e358a36`, `6e51bdc`)
 - [x] 40. 程序被回收後排序保留（SavedStateHandle）— `sort order survives process recreation`（單純轉向由 `ViewModel` 本身保留，不用另外測） (`a136dbc`, `36b81e9`)
 
+## Remote data source — 合約測試 `StockRemoteDataSourceContract`
+
+同一組測試由 `KtorStockRemoteDataSourceTest`（`MockEngine`）和 `RetrofitStockRemoteDataSourceTest`（`MockWebServer`）各跑一次，兩個實作都要通過。
+
+- [ ] 48. 每日成交回應解析成 DTO — `daily trading response is parsed`
+- [ ] 49. 月平均回應解析成 DTO — `monthly average response is parsed`
+- [ ] 50. 本益比回應解析成 DTO — `valuations response is parsed`
+- [ ] 51. 伺服器回非 2xx（例如 500）：丟出 `IOException` — `server error throws io exception`
+- [ ] 52. 回應不是合法 JSON：丟出 `IOException` — `malformed json throws io exception`
+
 ## UI 測試（不做）
 
 原本規劃的第 41–47 項（列表顯示、紅綠字、bottom sheet、alert、loading、錯誤畫面）不寫自動化 UI 測試。判斷邏輯都放在 domain 和 ViewModel，已由單元測試涵蓋；畫面改用手動驗證（錄製操作影片時逐項確認）。
@@ -86,6 +96,5 @@
 ## 待決定（決定後寫進 decisions.md，再回來改對應的測試）
 
 - 開盤價要不要上色：範例圖是綠色，但文字規格沒寫；如果要上色，要先決定跟什麼比
-- JSON 格式錯誤（`SerializationException`，不是 `IOException`）要不要回傳失敗：等選好 HTTP client、確定在哪裡解析再決定
 
-已決定（見 `docs/decisions.md`）：相等或缺值用預設色、排序只做代號升序／降序、任何一支 API 失敗就整個失敗、代號用字串排序。
+已決定（見 `docs/decisions.md`）：相等或缺值用預設色、排序只做代號升序／降序、任何一支 API 失敗就整個失敗、代號用字串排序、HTTP 錯誤和 JSON 格式錯誤在 data source 轉成 `IOException`。

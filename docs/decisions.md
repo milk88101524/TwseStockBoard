@@ -49,3 +49,12 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 ## 2026-12-12 ViewModel 用單一事件入口接收操作（同 Basket）
 
 畫面的操作（重試、選排序、點卡片、關掉 alert）都定義在 `sealed interface StockListEvent`，Fragment 透過 ViewModel 的單一入口函式送進來，ViewModel 再用 `when` 分派；畫面只讀 `uiState`。事件是 input、state 是 output，資料單向流動（UDF），跟 Basket 的 `add(ShoppingEvent)` 加 `state` 同一套寫法。所有操作列在同一個地方，一看就知道這個畫面能做哪些事。放棄：直接公開 `retry()`、`onSortSelected()` 這類函式，寫法最簡單，但操作分散在各個函式；Kickstarter 式的 `Inputs`/`Outputs` 介面，在這個規模是過度設計。
+
+## 2026-12-13 Ktor 和 Retrofit 都實作 `StockRemoteDataSource`，用合約測試證明可以互換
+
+`KtorStockRemoteDataSource` 和 `RetrofitStockRemoteDataSource` 都實作 `StockRemoteDataSource`，App 預設用 Ktor，換成 Retrofit 只要改建立依賴的那一行，Repository 以上都不用動。兩個實作共用一組合約測試（abstract class），Ktor 用 `MockEngine`、Retrofit 用 OkHttp 的 `MockWebServer` 提供假回應，同一組測試都要通過，以此證明行為一致、可以互換。預設選 Ktor：原生支援 coroutines 和 kotlinx.serialization，可以直接用現有的 `stockJson`。版本：Ktor 3.3.3（3.4 以後需要 Kotlin 2.3，專案是 2.2.10；3.3.3 用的 kotlinx.serialization 是 1.9.0，跟專案一致），Retrofit 3.0.0。放棄：只選一個，比較少程式碼，但看不出抽換的效果；用 build flavor 或設定畫面切換，屬於過度設計。
+
+## 2026-12-13 HTTP 錯誤和 JSON 格式錯誤在 data source 轉成 `IOException`
+
+查過原始碼：Ktor 的逾時 `HttpRequestTimeoutException` 是 `IOException`，但 HTTP 錯誤 `ResponseException` 繼承 `IllegalStateException`（而且預設 `expectSuccess = false` 根本不會丟），JSON 錯誤 `JsonConvertException` 繼承 `Exception`；Retrofit 的 `HttpException` 繼承 `RuntimeException`，kotlinx.serialization 解析失敗丟的是 `SerializationException`。這些都不是 `IOException`，Repository 接不到，App 會直接 crash。所以由 data source 把「非 2xx」和「JSON 解析失敗」轉成 `IOException`，Repository 維持只 catch `IOException`，`CancellationException` 照樣往外丟。放棄：Repository 改成 catch `Exception`，比較省事，但會把取消和程式錯誤一起吃掉，也違反第 29 項的測試。
+
