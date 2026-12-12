@@ -31,6 +31,14 @@ class StockMergeTest {
         assertEquals(listOf(expected), result)
     }
 
+    @Test
+    fun `stock without valuation is kept`() {
+        val result = StockMerger.merge(listOf(dayDto()), listOf(avgDto()), emptyList())
+
+        val expected = expectedStock(peRatio = null, dividendYield = null, pbRatio = null)
+        assertEquals(listOf(expected), result)
+    }
+
     private fun dayDto(
         date: String = "1151212",
         code: String = "2330",
@@ -100,9 +108,9 @@ class StockMergeTest {
         change: BigDecimal = BigDecimal("5.0000"),
         transaction: BigDecimal = BigDecimal("100000"),
         monthlyAveragePrice: BigDecimal? = BigDecimal("1040.50"),
-        peRatio: BigDecimal = BigDecimal("25.30"),
-        dividendYield: BigDecimal = BigDecimal("1.70"),
-        pbRatio: BigDecimal = BigDecimal("7.20"),
+        peRatio: BigDecimal? = BigDecimal("25.30"),
+        dividendYield: BigDecimal? = BigDecimal("1.70"),
+        pbRatio: BigDecimal? = BigDecimal("7.20"),
     ) = Stock(
         date = date,
         code = code,
