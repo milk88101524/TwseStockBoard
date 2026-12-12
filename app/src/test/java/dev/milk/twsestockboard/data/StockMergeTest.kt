@@ -39,6 +39,14 @@ class StockMergeTest {
         assertEquals(listOf(expected), result)
     }
 
+    @Test
+    fun `code only in average source is dropped`() {
+        val result = StockMerger.merge(listOf(dayDto()), listOf(avgDto(), avgDto(code = "03063X", name = "某權證")), listOf(valuationDto()))
+
+        val expected = expectedStock()
+        assertEquals(listOf(expected), result)
+    }
+
     private fun dayDto(
         date: String = "1151212",
         code: String = "2330",
