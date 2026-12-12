@@ -52,7 +52,17 @@ class StockListViewModel(
                 }
             }
 
-            StockListEvent.ValuationDismissed -> {}
+            StockListEvent.ValuationDismissed -> {
+                _uiState.update { state ->
+                    if (state is StockListUiState.Success) {
+                        state.copy(
+                            selectedStock = null
+                        )
+                    } else {
+                        state
+                    }
+                }
+            }
         }
     }
 
