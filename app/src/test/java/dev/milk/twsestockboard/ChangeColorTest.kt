@@ -14,4 +14,9 @@ class ChangeColorTest {
     fun `negative change is green`() {
         assertEquals(PriceTrend.DOWN, PriceTrend.ofChange(BigDecimal("-4.0000")))
     }
+
+    @Test
+    fun `zero change is default`() {
+        assertEquals(PriceTrend.FLAT, PriceTrend.ofChange(BigDecimal("0.0000")))
+    }
 }
