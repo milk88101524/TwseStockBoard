@@ -1,7 +1,6 @@
 package dev.milk.twsestockboard.data
 
 import dev.milk.twsestockboard.data.dto.StockDayDto
-import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -28,7 +27,7 @@ class StockJsonTest {
           """.trimIndent()
 
         // When：把 JSON 字串解析成 DTO
-        val result = Json.decodeFromString<List<StockDayDto>>(json)
+        val result = stockJson.decodeFromString<List<StockDayDto>>(json)
 
         // Then：解析出來的跟 dayDto() 一模一樣
         assertEquals(listOf(dayDto()), result)
