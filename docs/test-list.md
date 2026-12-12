@@ -57,7 +57,7 @@
 
 ## Repository — `StockRepositoryTest`（fake API）
 
-- [ ] 27. 三支 API 都成功：回傳合併好的清單 — `all three calls succeed returns merged stocks`
+- [x] 27. 三支 API 都成功：回傳合併好的清單 — `all three calls succeed returns merged stocks` (`accfd93`, `65d922d`)
 - [ ] 28. 其中一支失敗：回傳錯誤（處理方式見 decisions）— `one call fails returns failure`
 - [ ] 29. 沒有網路或 timeout：回傳錯誤 — `network error returns failure`
 - [ ] 30. 三支都回空陣列：回傳空清單 — `empty responses return an empty list`
