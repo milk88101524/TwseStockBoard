@@ -1,5 +1,6 @@
 package dev.milk.twsestockboard.presentation
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.milk.twsestockboard.domain.SortOrder
@@ -12,7 +13,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class StockListViewModel(
-    private val repo: StockRepository
+    private val repo: StockRepository,
+    private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<StockListUiState>(StockListUiState.Loading)
     val uiState: StateFlow<StockListUiState> = _uiState.asStateFlow()
