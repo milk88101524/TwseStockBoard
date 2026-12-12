@@ -6,6 +6,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 
 class StockRepositoryTest {
     @Test
@@ -35,5 +36,25 @@ class StockRepositoryTest {
         val result = repository.getStocks()
 
         assertTrue(result.exceptionOrNull() is IOException)
+    }
+
+    @Test
+    fun `cancellation is not turned into failure`() = runTest {
+        val remote = FakeStockRemoteDataSource(
+            dailyTrading = listOf(dayDto()),
+            monthlyAverage = listOf(avgDto()),
+            valuations = listOf(valuationDto()),
+            valuationsError = CancellationException("cancelled"),
+        )
+        val repository = StockRepositoryImpl(remote)
+
+        var thrown: Throwable? = null
+        try {
+            repository.getStocks()
+        } catch (e: CancellationException) {
+            thrown = e
+        }
+
+        assertTrue(thrown is CancellationException)
     }
 }
