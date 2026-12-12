@@ -8,6 +8,7 @@ import dev.milk.twsestockboard.domain.StockSorter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class StockListViewModel(
@@ -15,6 +16,7 @@ class StockListViewModel(
 ) : ViewModel() {
     private val _uiState = MutableStateFlow<StockListUiState>(StockListUiState.Loading)
     val uiState: StateFlow<StockListUiState> = _uiState.asStateFlow()
+    private var sortOrder = SortOrder.DESCENDING
 
     init {
         load()
@@ -23,7 +25,20 @@ class StockListViewModel(
     fun onEvent(event: StockListEvent) {
         when (event) {
             StockListEvent.Retry -> load()
-            is StockListEvent.SortSelected -> {}
+            is StockListEvent.SortSelected -> {
+                sortOrder = event.sortOrder
+
+                _uiState.update { state ->
+                    if (state is StockListUiState.Success) {
+                        state.copy(
+                            stocks = StockSorter.sort(state.stocks, sortOrder),
+                            sortOrder = sortOrder
+                        )
+                    } else {
+                        state
+                    }
+                }
+            }
         }
     }
 
@@ -34,8 +49,8 @@ class StockListViewModel(
             repo.getStocks()
                 .onSuccess { stocks ->
                     _uiState.value = StockListUiState.Success(
-                        StockSorter.sort(stocks, SortOrder.DESCENDING),
-                        SortOrder.DESCENDING
+                        StockSorter.sort(stocks, sortOrder),
+                        sortOrder
                     )
                 }
                 .onFailure {
