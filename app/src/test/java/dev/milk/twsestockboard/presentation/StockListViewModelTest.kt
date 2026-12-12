@@ -127,4 +127,21 @@ class StockListViewModelTest {
         )
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `dismissing the valuation clears it`() = runTest {
+        val viewModel = StockListViewModel(FakeStockRepository(Result.success(listOf(stock()))))
+        runCurrent()
+        viewModel.onEvent(StockListEvent.StockClicked(stock()))
+
+        viewModel.onEvent(StockListEvent.ValuationDismissed)
+
+        assertEquals(
+            StockListUiState.Success(
+                stocks = listOf(stock()),
+                sortOrder = SortOrder.DESCENDING,
+            ),
+            viewModel.uiState.value,
+        )
+    }
 }

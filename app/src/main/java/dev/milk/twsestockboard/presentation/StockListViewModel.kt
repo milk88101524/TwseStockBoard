@@ -51,6 +51,8 @@ class StockListViewModel(
                     }
                 }
             }
+
+            StockListEvent.ValuationDismissed -> {}
         }
     }
 
