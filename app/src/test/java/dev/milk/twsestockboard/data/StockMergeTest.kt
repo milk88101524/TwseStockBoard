@@ -19,23 +19,7 @@ class StockMergeTest {
         val result = StockMerger.merge(dayAll, avgAll, valuations)
 
         // Then
-        val expected = Stock(
-            code = "2330",
-            name = "台積電",
-            tradeVolume = BigDecimal("75500000"),
-            tradeValue = BigDecimal("80230835936"),
-            openingPrice = BigDecimal("1055.00"),
-            highestPrice = BigDecimal("1065.00"),
-            lowestPrice = BigDecimal("1050.00"),
-            closingPrice = BigDecimal("1060.00"),
-            change = BigDecimal("5.0000"),
-            transaction = BigDecimal("100000"),
-            monthlyAveragePrice = BigDecimal("1040.50"),
-            peRatio = BigDecimal("25.30"),
-            dividendYield = BigDecimal("1.70"),
-            pbRatio = BigDecimal("7.20"),
-            date = "1151212",
-        )
+        val expected = expectedStock()
         assertEquals(listOf(expected), result)
     }
 
@@ -43,23 +27,7 @@ class StockMergeTest {
     fun `stock without monthly average is kept`() {
         val result = StockMerger.merge(listOf(dayDto()), emptyList(), listOf(valuationDto()))
 
-        val expected = Stock(
-            code = "2330",
-            name = "台積電",
-            tradeVolume = BigDecimal("75500000"),
-            tradeValue = BigDecimal("80230835936"),
-            openingPrice = BigDecimal("1055.00"),
-            highestPrice = BigDecimal("1065.00"),
-            lowestPrice = BigDecimal("1050.00"),
-            closingPrice = BigDecimal("1060.00"),
-            change = BigDecimal("5.0000"),
-            transaction = BigDecimal("100000"),
-            monthlyAveragePrice = null,
-            peRatio = BigDecimal("25.30"),
-            dividendYield = BigDecimal("1.70"),
-            pbRatio = BigDecimal("7.20"),
-            date = "1151212",
-        )
+        val expected = expectedStock(monthlyAveragePrice = null)
         assertEquals(listOf(expected), result)
     }
 
@@ -114,6 +82,40 @@ class StockMergeTest {
         date = date,
         code = code,
         name = name,
+        peRatio = peRatio,
+        dividendYield = dividendYield,
+        pbRatio = pbRatio
+    )
+
+    private fun expectedStock(
+        date: String = "1151212",
+        code: String = "2330",
+        name: String = "台積電",
+        tradeVolume: BigDecimal = BigDecimal("75500000"),
+        tradeValue: BigDecimal = BigDecimal("80230835936"),
+        openingPrice: BigDecimal = BigDecimal("1055.00"),
+        highestPrice: BigDecimal = BigDecimal("1065.00"),
+        lowestPrice: BigDecimal = BigDecimal("1050.00"),
+        closingPrice: BigDecimal = BigDecimal("1060.00"),
+        change: BigDecimal = BigDecimal("5.0000"),
+        transaction: BigDecimal = BigDecimal("100000"),
+        monthlyAveragePrice: BigDecimal? = BigDecimal("1040.50"),
+        peRatio: BigDecimal = BigDecimal("25.30"),
+        dividendYield: BigDecimal = BigDecimal("1.70"),
+        pbRatio: BigDecimal = BigDecimal("7.20"),
+    ) = Stock(
+        date = date,
+        code = code,
+        name = name,
+        tradeVolume = tradeVolume,
+        tradeValue = tradeValue,
+        openingPrice = openingPrice,
+        highestPrice = highestPrice,
+        lowestPrice = lowestPrice,
+        closingPrice = closingPrice,
+        change = change,
+        transaction = transaction,
+        monthlyAveragePrice = monthlyAveragePrice,
         peRatio = peRatio,
         dividendYield = dividendYield,
         pbRatio = pbRatio
