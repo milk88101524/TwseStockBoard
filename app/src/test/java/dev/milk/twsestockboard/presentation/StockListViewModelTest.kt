@@ -1,6 +1,9 @@
 package dev.milk.twsestockboard.presentation
 
+import dev.milk.twsestockboard.domain.SortOrder
 import dev.milk.twsestockboard.domain.stock
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -15,5 +18,22 @@ class StockListViewModelTest {
         val viewModel = StockListViewModel(FakeStockRepository(Result.success(listOf(stock()))))
 
         assertEquals(StockListUiState.Loading, viewModel.uiState.value)
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `load success emits stocks sorted by code descending`() = runTest {
+        val stocks = listOf(stock(code = "1101"), stock(code = "2330"))
+        val viewModel = StockListViewModel(FakeStockRepository(Result.success(stocks)))
+
+        runCurrent()
+
+        assertEquals(
+            StockListUiState.Success(
+                stocks = listOf(stock(code = "2330"), stock(code = "1101")),
+                sortOrder = SortOrder.DESCENDING,
+            ),
+            viewModel.uiState.value,
+        )
     }
 }
