@@ -40,7 +40,17 @@ class StockListViewModel(
                 }
             }
 
-            is StockListEvent.StockClicked -> {}
+            is StockListEvent.StockClicked -> {
+                _uiState.update { state ->
+                    if (state is StockListUiState.Success) {
+                        state.copy(
+                            selectedStock = event.stock
+                        )
+                    } else {
+                        state
+                    }
+                }
+            }
         }
     }
 
