@@ -64,7 +64,7 @@
 
 ## JSON 解析 — `StockJsonTest`
 
-- [ ] 31. 範例 JSON 解析成 model，欄位對應正確 — `parses daily trading json`
+- [x] 31. 範例 JSON 解析成 model，欄位對應正確 — `parses daily trading json`：加了 serialization plugin 後就通過，變異測試（`@SerialName("TradeVolume")` 改成小寫 v）確認會失敗 (`d5aac5e`)
 - [ ] 32. 多出沒定義的欄位（例如 `Date`）不會 crash — `unknown fields are ignored`
 
 ## ViewModel / Presenter — `StockListViewModelTest`
