@@ -30,4 +30,8 @@ class StockListViewModel(
                 }
         }
     }
+
+    fun onEvent(event: StockListEvent) {
+
+    }
 }

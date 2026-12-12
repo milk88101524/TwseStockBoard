@@ -47,4 +47,24 @@ class StockListViewModelTest {
 
         assertEquals(StockListUiState.Error, viewModel.uiState.value)
     }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `retry reloads`() = runTest {
+        val repository = FakeStockRepository(Result.failure(IOException("timeout")))
+        val viewModel = StockListViewModel(repository)
+        runCurrent()
+
+        repository.result = Result.success(listOf(stock()))
+        viewModel.onEvent(StockListEvent.Retry)
+
+        assertEquals(StockListUiState.Loading, viewModel.uiState.value)
+
+        runCurrent()
+
+        assertEquals(
+            StockListUiState.Success(listOf(stock()), SortOrder.DESCENDING),
+            viewModel.uiState.value,
+        )
+    }
 }
