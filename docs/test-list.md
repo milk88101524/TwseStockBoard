@@ -19,7 +19,7 @@
 
 ## 顏色規則：收盤價 vs 月平均價 — `ClosingPriceColorTest`
 
-- [ ] 6. 收盤價高於月平均價是紅色 — `closing above monthly average is red`
+- [x] 6. 收盤價高於月平均價是紅色 — `closing above monthly average is red` (`52ac211`, `5db934e`)
 - [ ] 7. 收盤價低於月平均價是綠色 — `closing below monthly average is green`
 - [ ] 8. 兩者相等是預設色 — `closing equal to monthly average is default`
 - [ ] 9. 收盤價為空是預設色 — `missing closing price is default`
