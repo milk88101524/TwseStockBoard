@@ -15,5 +15,7 @@ enum class PriceTrend {
                 else -> FLAT
             }
         }
+
+        fun ofChange(change: BigDecimal): PriceTrend = FLAT
     }
 }
