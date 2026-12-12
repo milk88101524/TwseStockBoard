@@ -5,11 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import dev.milk.twsestockboard.databinding.FragmentStockListBinding
+import dev.milk.twsestockboard.presentation.StockListViewModel
 
-class StockListFragment: Fragment() {
+class StockListFragment : Fragment() {
     private var _binding: FragmentStockListBinding? = null
     private val binding get() = _binding!!
+    private val viewModel: StockListViewModel by viewModels {
+        (requireActivity().application as TwseStockBoardApplication).container.stockListViewModelFactory
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
