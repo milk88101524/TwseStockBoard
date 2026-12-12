@@ -28,39 +28,27 @@ class StockListViewModel(
             is StockListEvent.SortSelected -> {
                 sortOrder = event.sortOrder
 
-                _uiState.update { state ->
-                    if (state is StockListUiState.Success) {
-                        state.copy(
-                            stocks = StockSorter.sort(state.stocks, sortOrder),
-                            sortOrder = sortOrder
-                        )
-                    } else {
-                        state
-                    }
+                updateSuccess {
+                    it.copy(
+                        stocks = StockSorter.sort(it.stocks, sortOrder),
+                        sortOrder = sortOrder
+                    )
                 }
             }
 
             is StockListEvent.StockClicked -> {
-                _uiState.update { state ->
-                    if (state is StockListUiState.Success) {
-                        state.copy(
-                            selectedStock = event.stock
-                        )
-                    } else {
-                        state
-                    }
+                updateSuccess {
+                    it.copy(
+                        selectedStock = event.stock
+                    )
                 }
             }
 
             StockListEvent.ValuationDismissed -> {
-                _uiState.update { state ->
-                    if (state is StockListUiState.Success) {
-                        state.copy(
-                            selectedStock = null
-                        )
-                    } else {
-                        state
-                    }
+                updateSuccess {
+                    it.copy(
+                        selectedStock = null
+                    )
                 }
             }
         }
@@ -80,6 +68,12 @@ class StockListViewModel(
                 .onFailure {
                     _uiState.value = StockListUiState.Error
                 }
+        }
+    }
+
+    private fun updateSuccess(transform: (StockListUiState.Success) -> StockListUiState.Success) {
+        _uiState.update { state ->
+            if (state is StockListUiState.Success) transform(state) else state
         }
     }
 }
