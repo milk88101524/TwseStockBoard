@@ -62,9 +62,9 @@ class StockRepositoryTest {
     @Test
     fun `empty responses return an empty list`() = runTest {
         val remote = FakeStockRemoteDataSource(
-            emptyList(),
-            emptyList(),
-            emptyList()
+            dailyTrading = emptyList(),
+            monthlyAverage = emptyList(),
+            valuations = emptyList()
         )
         val repository = StockRepositoryImpl(remote)
 
