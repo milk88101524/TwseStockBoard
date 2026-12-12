@@ -25,4 +25,9 @@ class PriceParserTest {
     fun `non numeric string returns null`() {
         assertNull(PriceParser.parse("a"))
     }
+
+    @Test
+    fun `parses a large integer string without overflow`() {
+        assertEquals(BigDecimal("80230835936"), PriceParser.parse("80230835936"))
+    }
 }
