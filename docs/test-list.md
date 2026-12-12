@@ -77,7 +77,7 @@
 - [x] 37b. 錯誤時先選排序再重試：載入結果照選的排序，`sortOrder` 也一致 — `retry keeps the selected sort order`：第 37 項綠燈時已一併修好，一寫就綠；兩個變異測試（`load()` 的排序、標籤改回寫死的 `DESCENDING`）都確認會失敗 (`60add04`)
 - [x] 38. 點卡片：state 的 `selectedStock` 變成該檔，Fragment 據此跳 alert — `clicking a stock selects it for the valuation dialog` (`cbb022f`, `9dee974`)
 - [x] 39. 關掉 alert：`ValuationDismissed` 事件把 `selectedStock` 清成 null，其餘 state 不變 — `dismissing the valuation clears it`（原本是「事件只消費一次」，改成放在 state，見 decisions） (`e358a36`, `6e51bdc`)
-- [ ] 40. 程序被回收後排序保留（SavedStateHandle）— `sort order survives process recreation`（單純轉向由 `ViewModel` 本身保留，不用另外測）
+- [x] 40. 程序被回收後排序保留（SavedStateHandle）— `sort order survives process recreation`（單純轉向由 `ViewModel` 本身保留，不用另外測） (`a136dbc`, `36b81e9`)
 
 ## UI 測試（不做）
 
