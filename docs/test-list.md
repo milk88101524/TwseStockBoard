@@ -77,15 +77,9 @@
 - [ ] 39. alert 事件只消費一次（轉向後不會再跳）— `valuation event is consumed once`
 - [ ] 40. 轉向後狀態與排序保留（SavedStateHandle）— `sort order survives process recreation`
 
-## UI 測試 — `StockListScreenTest`（androidTest）
+## UI 測試（不做）
 
-- [ ] 41. 列表顯示卡片與各欄位 — `shows stock cards`
-- [ ] 42. 上漲的漲跌價差顯示紅色 — `rising change is shown in red`
-- [ ] 43. 點右上 filter icon 跳出 bottom sheet，有降序、升序 — `filter icon opens sort bottom sheet`
-- [ ] 44. 選升序：bottom sheet 關閉，第一筆改變 — `choosing ascending closes sheet and reorders list`
-- [ ] 45. 點卡片跳出 alert，顯示該檔三個數值 — `clicking card shows valuation dialog`
-- [ ] 46. 載入中顯示 loading — `shows loading indicator`
-- [ ] 47. 錯誤時顯示錯誤畫面與重試按鈕 — `shows error with retry button`
+原本規劃的第 41–47 項（列表顯示、紅綠字、bottom sheet、alert、loading、錯誤畫面）不寫自動化 UI 測試。判斷邏輯都放在 domain 和 ViewModel，已由單元測試涵蓋；畫面改用手動驗證（錄製操作影片時逐項確認）。
 
 ## 待決定（決定後寫進 decisions.md，再回來改對應的測試）
 
