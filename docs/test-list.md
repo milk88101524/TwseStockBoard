@@ -1,0 +1,95 @@
+# Test list
+
+先寫好行為，再寫 code。一次挑一項：寫會失敗的測試 → 讓它通過 → 整理。過程中發現新的 case 就補在這裡，完成的打勾並附上 commit。
+
+資料來源：臺灣證券交易所 OpenAPI（`https://openapi.twse.com.tw/v1`）
+- `/exchangeReport/STOCK_DAY_ALL`：上市個股日成交資訊（列表的主體）
+- `/exchangeReport/STOCK_DAY_AVG_ALL`：日收盤價及月平均價（併入月平均價）
+- `/exchangeReport/BWIBBU_ALL`：本益比、殖利率、股價淨值比（點卡片的 alert）
+
+實測資料的特性（2025-12-11 的資料）：所有欄位都是 String，缺值給 `""`；Change 漲為 `"4.0000"`（沒有 `+`）、跌為 `"-0.9300"`、平盤為 `"0.0000"`；代號有英數混合（`00400A`）；STOCK_DAY_ALL 有 3 檔在 AVG 找不到、314 檔在 BWIBBU 找不到；AVG 含權證，筆數遠多於 STOCK_DAY_ALL。
+
+## 數值解析 — `PriceParserTest`
+
+- [ ] 1. 一般小數字串解析成數字 — `parses a decimal string`
+- [ ] 2. 負數字串解析成負數 — `parses a negative decimal string`
+- [ ] 3. 空字串回傳 null，不是 0 — `empty string returns null`
+- [ ] 4. 不是數字的字串回傳 null — `non numeric string returns null`
+- [ ] 5. 成交股數、成交金額這種大數字不會 overflow — `parses a large integer string without overflow`
+
+## 顏色規則：收盤價 vs 月平均價 — `ClosingPriceColorTest`
+
+- [ ] 6. 收盤價高於月平均價是紅色 — `closing above monthly average is red`
+- [ ] 7. 收盤價低於月平均價是綠色 — `closing below monthly average is green`
+- [ ] 8. 兩者相等是預設色 — `closing equal to monthly average is default`
+- [ ] 9. 收盤價為空是預設色 — `missing closing price is default`
+- [ ] 10. 沒有月平均價是預設色 — `missing monthly average is default`
+
+## 顏色規則：漲跌價差 — `ChangeColorTest`
+
+- [ ] 11. 正值是紅色 — `positive change is red`
+- [ ] 12. 負值是綠色 — `negative change is green`
+- [ ] 13. `"0.0000"` 是預設色 — `zero change is default`
+- [ ] 14. 空字串是預設色 — `missing change is default`
+
+## 三份資料合併 — `StockMergeTest`
+
+- [ ] 15. 三份都有同一代號：合併成一筆，欄位正確 — `same code in all three sources merges into one stock`
+- [ ] 16. AVG 沒有這個代號：照樣保留，月平均價為空 — `stock without monthly average is kept`
+- [ ] 17. BWIBBU 沒有這個代號：照樣保留，估值欄位為空 — `stock without valuation is kept`
+- [ ] 18. 只有 AVG 有的代號（權證）不會出現 — `code only in average source is dropped`
+- [ ] 19. 合併後筆數等於 STOCK_DAY_ALL 的筆數 — `merged size equals daily trading size`
+
+## 排序 — `StockSortTest`
+
+- [ ] 20. 依代號降序 — `sorts by code descending`
+- [ ] 21. 依代號升序 — `sorts by code ascending`
+- [ ] 22. 英數混合代號的順序固定（規則見 decisions）— `alphanumeric codes sort in a stable order`
+- [ ] 23. 排序不改動原本的 list — `sorting does not mutate the original list`
+
+## Alert 顯示文字 — `ValuationTextTest`
+
+- [ ] 24. 三個值都有時照原值顯示 — `shows all three values`
+- [ ] 25. 本益比為空時顯示 `-` — `missing pe ratio shows a dash`
+- [ ] 26. 殖利率帶 `%` — `dividend yield has a percent sign`
+
+## Repository — `StockRepositoryTest`（fake API）
+
+- [ ] 27. 三支 API 都成功：回傳合併好的清單 — `all three calls succeed returns merged stocks`
+- [ ] 28. 其中一支失敗：回傳錯誤（處理方式見 decisions）— `one call fails returns failure`
+- [ ] 29. 沒有網路或 timeout：回傳錯誤 — `network error returns failure`
+- [ ] 30. 三支都回空陣列：回傳空清單 — `empty responses return an empty list`
+
+## JSON 解析 — `StockJsonTest`
+
+- [ ] 31. 範例 JSON 解析成 model，欄位對應正確 — `parses daily trading json`
+- [ ] 32. 多出沒定義的欄位（例如 `Date`）不會 crash — `unknown fields are ignored`
+
+## ViewModel / Presenter — `StockListViewModelTest`
+
+- [ ] 33. 初始狀態是 Loading — `initial state is loading`
+- [ ] 34. 載入成功：Success，且預設依代號降序 — `load success emits stocks sorted by code descending`
+- [ ] 35. 載入失敗：Error — `load failure emits error`
+- [ ] 36. 重試：回到 Loading 再重抓 — `retry reloads`
+- [ ] 37. 切換排序：重新排序，不重抓 API — `changing sort reorders without reloading`
+- [ ] 38. 點卡片：發出顯示該檔 alert 的事件 — `clicking a stock emits show valuation event`
+- [ ] 39. alert 事件只消費一次（轉向後不會再跳）— `valuation event is consumed once`
+- [ ] 40. 轉向後狀態與排序保留（SavedStateHandle）— `sort order survives process recreation`
+
+## UI 測試 — `StockListScreenTest`（androidTest）
+
+- [ ] 41. 列表顯示卡片與各欄位 — `shows stock cards`
+- [ ] 42. 上漲的漲跌價差顯示紅色 — `rising change is shown in red`
+- [ ] 43. 點右上 filter icon 跳出 bottom sheet，有降序、升序 — `filter icon opens sort bottom sheet`
+- [ ] 44. 選升序：bottom sheet 關閉，第一筆改變 — `choosing ascending closes sheet and reorders list`
+- [ ] 45. 點卡片跳出 alert，顯示該檔三個數值 — `clicking card shows valuation dialog`
+- [ ] 46. 載入中顯示 loading — `shows loading indicator`
+- [ ] 47. 錯誤時顯示錯誤畫面與重試按鈕 — `shows error with retry button`
+
+## 待決定（決定後寫進 decisions.md，再回來改對應的測試）
+
+- 相等、缺值時的顏色：上面先假設用預設色
+- 開盤價要不要上色：範例圖是綠色，但文字規格沒寫；如果要上色，要先決定跟什麼比
+- 排序選項只有代號升序／降序，還是也要能選其他欄位
+- 部分 API 失敗時：整個顯示錯誤，還是用拿得到的資料顯示
+- 英數混合代號的排序規則（字串比較或其他規則）
