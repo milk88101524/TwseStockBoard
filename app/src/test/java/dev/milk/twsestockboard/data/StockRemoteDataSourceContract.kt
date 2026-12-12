@@ -1,0 +1,16 @@
+package dev.milk.twsestockboard.data
+
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+abstract class StockRemoteDataSourceContract {
+    protected abstract fun createDataSource(path: String, status: Int, body: String): StockRemoteDataSource
+
+    @Test
+    fun `daily trading response is parsed`() = runTest {
+        val dataSource = createDataSource("/exchangeReport/STOCK_DAY_ALL", 200, DAILY_TRADING_JSON)
+
+        assertEquals(listOf(dayDto()), dataSource.getDailyTrading())
+    }
+}
