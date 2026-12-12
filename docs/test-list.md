@@ -28,7 +28,7 @@
 
 ## 顏色規則：漲跌價差 — `ChangeColorTest`
 
-- [ ] 11. 正值是紅色 — `positive change is red`
+- [x] 11. 正值是紅色 — `positive change is red`：新增 `PriceTrend.ofChange`，跟 0 比 (`5ce6a25`, `ac43fc3`)
 - [ ] 12. 負值是綠色 — `negative change is green`
 - [ ] 13. `"0.0000"` 是預設色 — `zero change is default`
 - [ ] 14. 空字串是預設色 — `missing change is default`
