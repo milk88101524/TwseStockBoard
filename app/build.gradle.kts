@@ -71,4 +71,6 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.kotlinx.coroutines.test)
+
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
 }
