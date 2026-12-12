@@ -43,7 +43,7 @@
 
 ## 排序 — `StockSortTest`
 
-- [ ] 20. 依代號降序 — `sorts by code descending`
+- [x] 20. 依代號降序 — `sorts by code descending`：`sortedByDescending { it.code }`，代號用字串比較 (`3f21e4f`, `7442407`)
 - [ ] 21. 依代號升序 — `sorts by code ascending`
 - [ ] 22. 英數混合代號的順序固定（規則見 decisions）— `alphanumeric codes sort in a stable order`
 - [ ] 23. 排序不改動原本的 list — `sorting does not mutate the original list`
