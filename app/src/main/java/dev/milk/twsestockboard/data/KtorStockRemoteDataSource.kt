@@ -6,9 +6,12 @@ import dev.milk.twsestockboard.data.dto.ValuationDto
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
+import io.ktor.client.plugins.HttpResponseValidator
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.get
+import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
+import java.io.IOException
 
 class KtorStockRemoteDataSource(engine: HttpClientEngine) : StockRemoteDataSource {
     companion object {
@@ -18,6 +21,12 @@ class KtorStockRemoteDataSource(engine: HttpClientEngine) : StockRemoteDataSourc
     private val client = HttpClient(engine) {
         install(ContentNegotiation) {
             json(stockJson)
+        }
+
+        HttpResponseValidator {
+            validateResponse { response ->
+                if (!response.status.isSuccess()) throw IOException("HTTP ${response.status}")
+            }
         }
     }
 
