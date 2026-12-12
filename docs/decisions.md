@@ -45,3 +45,7 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 ## 2026-12-12 UI state 用 sealed interface，不用單一 data class
 
 `StockListUiState` 是 sealed interface，底下有 `Loading`、`Success(stocks, sortOrder)`，之後再加 `Error`。三種狀態互斥，用型別表示就寫不出「載入中又同時是錯誤」這種不合理的組合，Fragment 用 `when` 分別處理。`Success` 只負責裝資料，`stocks` 由 ViewModel 先排好，`sortOrder` 讓畫面知道目前選的是哪一種排序。目前的排序由 ViewModel 自己記住，不放在 `Loading` 裡，所以重試時不會跳回預設排序。放棄：Basket 的單一 data class，一律用 `copy` 更新、寫法比較統一，但欄位之間可能互相矛盾。
+
+## 2026-12-12 ViewModel 用單一事件入口接收操作（同 Basket）
+
+畫面的操作（重試、選排序、點卡片、關掉 alert）都定義在 `sealed interface StockListEvent`，Fragment 透過 ViewModel 的單一入口函式送進來，ViewModel 再用 `when` 分派；畫面只讀 `uiState`。事件是 input、state 是 output，資料單向流動（UDF），跟 Basket 的 `add(ShoppingEvent)` 加 `state` 同一套寫法。所有操作列在同一個地方，一看就知道這個畫面能做哪些事。放棄：直接公開 `retry()`、`onSortSelected()` 這類函式，寫法最簡單，但操作分散在各個函式；Kickstarter 式的 `Inputs`/`Outputs` 介面，在這個規模是過度設計。
