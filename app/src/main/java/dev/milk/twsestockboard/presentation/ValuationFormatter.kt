@@ -3,5 +3,5 @@ package dev.milk.twsestockboard.presentation
 import java.math.BigDecimal
 
 object ValuationFormatter {
-    fun format(value: BigDecimal?): String = ""
+    fun format(value: BigDecimal?): String = value?.toPlainString() ?: ""
 }
