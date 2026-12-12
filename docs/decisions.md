@@ -33,3 +33,11 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 ## 2026-12-12 Repository 回傳 Result；任何一支 API 失敗就整個失敗
 
 `StockRepository.getStocks()` 回傳 `Result<List<Stock>>`，從型別就看得出可能失敗，ViewModel 不會忘了處理。只 catch 預期的錯誤（例如 `IOException`），不用 `runCatching` 包整段，以免把 coroutine 的取消也當成失敗。三支 API 任何一支失敗就回傳失敗，使用者看到的資料要嘛完整，要嘛是錯誤加重試。Repository 依賴 data 層的 `StockRemoteDataSource` 介面，測試用 Fake。放棄：AVG 或 BWIBBU 失敗時照樣顯示列表、缺的欄位顯示 `-`，體驗較好但要多寫測試，之後有時間再考慮。
+
+## 2026-12-12 ViewModel 繼承 androidx `ViewModel`，測試用 `MainDispatcherRule`
+
+`StockListViewModel` 繼承 `androidx.lifecycle.ViewModel`，用 `viewModelScope` 發起載入。螢幕轉向時 `ViewModel` 會保留，不用重抓 API；排序要在程序被系統回收後還原，需要 `SavedStateHandle`，也只有 androidx 的 `ViewModel` 拿得到；題目指定 MVVM，Android 上一般也預期用 Jetpack 的 `ViewModel`。`viewModelScope` 用的是 `Dispatchers.Main`，單元測試沒有主執行緒，所以測試用 `MainDispatcherRule` 把 Main 換成測試用的 dispatcher。ViewModel 測試用 `FakeStockRepository`（實作 domain 的 `StockRepository`），不是真的 Repository 加 Fake data source：測試資料直接用 `stock()`，也不會因為合併邏輯改了而壞掉。放棄：Basket 的一般 class 加上傳入 `CoroutineScope`，測試比較單純，但轉向時資料會跟著 Fragment 一起消失。
+
+## 2026-12-12 本益比 alert 放在 state，不用一次性事件
+
+點卡片時把 state 的 `selectedStock` 設成那檔股票，Fragment 看到不是 null 就跳 alert；alert 關掉時呼叫 `onValuationDismissed()` 設回 null。跟 Basket 的 `changed` 加 `NoticeDismissed` 同一個做法，也是 Android 官方建議的「UI 事件也是 state」。轉向後 alert 會照樣顯示、不會跳兩次，測試也只要檢查 state。放棄：`Channel` 或 `SharedFlow` 的一次性事件，轉向時可能漏掉或重複，測試也比較麻煩。

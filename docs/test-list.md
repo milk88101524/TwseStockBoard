@@ -74,9 +74,9 @@
 - [ ] 35. 載入失敗：Error — `load failure emits error`
 - [ ] 36. 重試：回到 Loading 再重抓 — `retry reloads`
 - [ ] 37. 切換排序：重新排序，不重抓 API — `changing sort reorders without reloading`
-- [ ] 38. 點卡片：發出顯示該檔 alert 的事件 — `clicking a stock emits show valuation event`
-- [ ] 39. alert 事件只消費一次（轉向後不會再跳）— `valuation event is consumed once`
-- [ ] 40. 轉向後狀態與排序保留（SavedStateHandle）— `sort order survives process recreation`
+- [ ] 38. 點卡片：state 的 `selectedStock` 變成該檔，Fragment 據此跳 alert — `clicking a stock selects it for the valuation dialog`
+- [ ] 39. 關掉 alert：`onValuationDismissed()` 把 `selectedStock` 清成 null，其餘 state 不變 — `dismissing the valuation clears it`（原本是「事件只消費一次」，改成放在 state，見 decisions）
+- [ ] 40. 程序被回收後排序保留（SavedStateHandle）— `sort order survives process recreation`（單純轉向由 `ViewModel` 本身保留，不用另外測）
 
 ## UI 測試（不做）
 
