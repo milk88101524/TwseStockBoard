@@ -58,8 +58,8 @@
 ## Repository — `StockRepositoryTest`（fake API）
 
 - [x] 27. 三支 API 都成功：回傳合併好的清單 — `all three calls succeed returns merged stocks` (`accfd93`, `65d922d`)
-- [ ] 28. 其中一支失敗：回傳錯誤（處理方式見 decisions）— `one call fails returns failure`
-- [ ] 29. 沒有網路或 timeout：回傳錯誤 — `network error returns failure`
+- [ ] 28. 其中一支丟出 `IOException`（含沒網路、timeout）：回傳 `Result.failure` — `one call fails returns failure`
+- [ ] 29. coroutine 被取消：`CancellationException` 往外丟，不變成 `Result.failure` — `cancellation is not turned into failure`（原本的「沒網路或 timeout」已由第 28 項涵蓋，因為它們都是 `IOException`）
 - [ ] 30. 三支都回空陣列：回傳空清單 — `empty responses return an empty list`
 
 ## JSON 解析 — `StockJsonTest`
@@ -85,5 +85,6 @@
 ## 待決定（決定後寫進 decisions.md，再回來改對應的測試）
 
 - 開盤價要不要上色：範例圖是綠色，但文字規格沒寫；如果要上色，要先決定跟什麼比
+- JSON 格式錯誤（`SerializationException`，不是 `IOException`）要不要回傳失敗：等選好 HTTP client、確定在哪裡解析再決定
 
 已決定（見 `docs/decisions.md`）：相等或缺值用預設色、排序只做代號升序／降序、任何一支 API 失敗就整個失敗、代號用字串排序。
