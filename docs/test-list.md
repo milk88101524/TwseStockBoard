@@ -23,7 +23,7 @@
 - [x] 7. 收盤價低於月平均價是綠色 — `closing below monthly average is green` (`e7c4b2c`, `0c5763f`)
 - [x] 8. 兩者相等是預設色 — `closing equal to monthly average is default`：原本的實作就通過，變異測試（相等時改回傳 UP）確認會失敗 (`b159408`)
 - [x] 8b. 數值相等但小數位數不同（`10.28` vs `10.2800`）也是預設色，確保比較用 compareTo 不是 equals — `closing equal with different scale is default`：原本的實作就通過，變異測試（先用 `==` 判斷相等）確認只有 8b 失敗 (`6c34d4b`)
-- [ ] 9. 收盤價為空是預設色 — `missing closing price is default`
+- [x] 9. 收盤價為空是預設色 — `missing closing price is default` (`8b60765`, `89f6ddf`)
 - [ ] 10. 沒有月平均價是預設色 — `missing monthly average is default`
 
 ## 顏色規則：漲跌價差 — `ChangeColorTest`
