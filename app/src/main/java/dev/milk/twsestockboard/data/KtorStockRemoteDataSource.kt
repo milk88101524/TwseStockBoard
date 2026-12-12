@@ -15,10 +15,6 @@ import io.ktor.serialization.kotlinx.json.json
 import java.io.IOException
 
 class KtorStockRemoteDataSource(engine: HttpClientEngine) : StockRemoteDataSource {
-    companion object {
-        private const val BASE_URL = "https://openapi.twse.com.tw/v1"
-    }
-
     private val client = HttpClient(engine) {
         install(ContentNegotiation) {
             json(stockJson)
@@ -36,11 +32,11 @@ class KtorStockRemoteDataSource(engine: HttpClientEngine) : StockRemoteDataSourc
     }
 
     override suspend fun getDailyTrading(): List<StockDayDto> =
-        client.get("$BASE_URL/exchangeReport/STOCK_DAY_ALL").body()
+        client.get("${TWSE_BASE_URL}exchangeReport/STOCK_DAY_ALL").body()
 
     override suspend fun getMonthlyAverage(): List<StockDayAvgDto> =
-        client.get("$BASE_URL/exchangeReport/STOCK_DAY_AVG_ALL").body()
+        client.get("${TWSE_BASE_URL}exchangeReport/STOCK_DAY_AVG_ALL").body()
 
     override suspend fun getValuations(): List<ValuationDto> =
-        client.get("$BASE_URL/exchangeReport/BWIBBU_ALL").body()
+        client.get("${TWSE_BASE_URL}exchangeReport/BWIBBU_ALL").body()
 }
