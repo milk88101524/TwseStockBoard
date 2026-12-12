@@ -88,4 +88,24 @@ class StockListViewModelTest {
         assertEquals(1, repository.callCount)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `retry keeps the selected sort order`() = runTest {
+        val repository = FakeStockRepository(Result.failure(IOException("timeout")))
+        val viewModel = StockListViewModel(repository)
+        runCurrent()
+
+        viewModel.onEvent(StockListEvent.SortSelected(SortOrder.ASCENDING))
+        repository.result = Result.success(listOf(stock(code = "2330"), stock(code = "1101")))
+        viewModel.onEvent(StockListEvent.Retry)
+        runCurrent()
+
+        assertEquals(
+            StockListUiState.Success(
+                stocks = listOf(stock(code = "1101"), stock(code = "2330")),
+                sortOrder = SortOrder.ASCENDING,
+            ),
+            viewModel.uiState.value,
+        )
+    }
 }
