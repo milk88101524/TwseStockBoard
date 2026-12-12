@@ -12,4 +12,13 @@ class StockSortTest {
 
         assertEquals(listOf("2330", "0050", "00400A"), result.map { it.code })
     }
+
+    @Test
+    fun `sorts by code ascending`() {
+        val stocks = listOf(stock(code = "0050"), stock(code = "2330"), stock(code = "00400A"))
+
+        val result = StockSorter.sort(stocks, SortOrder.ASCENDING)
+
+        assertEquals(listOf("00400A", "0050", "2330"), result.map { it.code })
+    }
 }
