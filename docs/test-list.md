@@ -50,7 +50,7 @@
 
 ## Alert 顯示文字 — `ValuationTextTest`
 
-- [ ] 24. 數值照原本的小數位數顯示，不用科學記號 — `formats a value as plain text`
+- [x] 24. 數值照原本的小數位數顯示，不用科學記號 — `formats a value as plain text`：用 `toPlainString()`；測試值 `25.30` 分辨不出 `toString()`，但 API 的估值不會出現科學記號 (`2f9df9e`, `0f96d83`)
 - [ ] 25. 缺值（null）顯示 `-` — `missing value shows a dash`
 - [ ] 26. 殖利率帶 `%` — `dividend yield has a percent sign`
 
