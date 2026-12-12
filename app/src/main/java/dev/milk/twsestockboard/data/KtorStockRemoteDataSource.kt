@@ -24,9 +24,8 @@ class KtorStockRemoteDataSource(engine: HttpClientEngine) : StockRemoteDataSourc
     override suspend fun getDailyTrading(): List<StockDayDto> =
         client.get("$BASE_URL/exchangeReport/STOCK_DAY_ALL").body()
 
-    override suspend fun getMonthlyAverage(): List<StockDayAvgDto> {
-        return emptyList()
-    }
+    override suspend fun getMonthlyAverage(): List<StockDayAvgDto> =
+        client.get("$BASE_URL/exchangeReport/STOCK_DAY_AVG_ALL").body()
 
     override suspend fun getValuations(): List<ValuationDto> {
         return emptyList()
