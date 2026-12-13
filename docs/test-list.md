@@ -93,7 +93,7 @@
 
 - [x] 53. 成交筆數、股數、金額加千分位 — `formats a count with thousands separators`：`7549218` → `7,549,218`：`DecimalFormat("#,##0")` 加上 `Locale.US`，不受手機語系影響 (`45641d7`, `75cf0ff`)
 - [x] 54. 數量缺值（null）顯示 `-` — `missing count shows a dash` (`45f2ea8`, `5daa318`)
-- [ ] 55. 漲跌價差顯示到小數 2 位 — `formats change with two decimals`：`-0.8500` → `-0.85`
+- [x] 55. 漲跌價差顯示到小數 2 位 — `formats change with two decimals`：`-0.8500` → `-0.85` (`f63c568`, `5085800`)
 - [ ] 56. 上漲加 `+` 號（見 decisions）— `positive change has a plus sign`：`5.0000` → `+5.00`
 - [ ] 57. 平盤不加符號 — `zero change has no sign`：`0.0000` → `0.00`
 - [ ] 58. 漲跌缺值（null）顯示 `-` — `missing change shows a dash`
