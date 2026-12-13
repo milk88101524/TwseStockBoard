@@ -1,5 +1,6 @@
 package dev.milk.twsestockboard.presentation
 
+import dev.milk.twsestockboard.presentation.StockNumberFormatter.formatChange
 import dev.milk.twsestockboard.presentation.StockNumberFormatter.formatCount
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -18,6 +19,6 @@ class StockNumberFormatTest {
 
     @Test
     fun `formats change with two decimals`() {
-        assertEquals("-0.85", StockNumberFormatter.formatChange(BigDecimal("-0.8500")))
+        assertEquals("-0.85", formatChange(BigDecimal("-0.8500")))
     }
 }
