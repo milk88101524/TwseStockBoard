@@ -1,5 +1,6 @@
 package dev.milk.twsestockboard.presentation
 
+import dev.milk.twsestockboard.presentation.StockNumberFormatter.formatCount
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.math.BigDecimal
@@ -7,6 +8,11 @@ import java.math.BigDecimal
 class StockNumberFormatTest {
     @Test
     fun `formats a count with thousands separators`() {
-        assertEquals("7,549,218", StockNumberFormatter.formatCount(BigDecimal("7549218")))
+        assertEquals("7,549,218", formatCount(BigDecimal("7549218")))
+    }
+
+    @Test
+    fun `missing count shows a dash`() {
+        assertEquals("-", formatCount(null))
     }
 }
