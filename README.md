@@ -5,10 +5,6 @@
 - 操作影片：https://youtu.be/w0Ilkhe4O30
 - 資料來源：[臺灣證券交易所 OpenAPI](https://openapi.twse.com.tw/)
 
-## 截圖
-
-（待補：淺色、深色、排序 bottom sheet、本益比 alert）
-
 ## 功能
 
 | 需求 | 做法 |
