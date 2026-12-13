@@ -9,4 +9,6 @@
     <string name="label_transaction">成交筆數</string>
     <string name="label_trade_volume">成交股數</string>
     <string name="label_trade_value">成交金額</string>
+    <string name="error_load_failed">無法取得資料，請稍後再試</string>
+    <string name="action_retry">重試</string>
 </resources>

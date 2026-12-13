@@ -1,0 +1,60 @@
+package dev.milk.twsestockboard.presentation
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import dev.milk.twsestockboard.TwseStockBoardApplication
+import dev.milk.twsestockboard.databinding.FragmentStockListBinding
+import kotlinx.coroutines.launch
+
+class StockListFragment : Fragment() {
+    private var _binding: FragmentStockListBinding? = null
+    private val binding get() = _binding!!
+    private val viewModel: StockListViewModel by viewModels {
+        (requireActivity().application as TwseStockBoardApplication).container.stockListViewModelFactory
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentStockListBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val adapter = StockAdapter { stock -> viewModel.onEvent(StockListEvent.StockClicked(stock)) }
+
+        binding.recyclerStocks.adapter = adapter
+        binding.btnRetry.setOnClickListener { viewModel.onEvent(StockListEvent.Retry) }
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.uiState.collect { state ->
+                    // loading
+                    binding.progress.isVisible = state is StockListUiState.Loading
+                    // success
+                    binding.recyclerStocks.isVisible = state is StockListUiState.Success
+                    // error
+                    binding.layoutError.isVisible = state is StockListUiState.Error
+
+                    if (state is StockListUiState.Success) adapter.submitList(state.stocks)
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}
