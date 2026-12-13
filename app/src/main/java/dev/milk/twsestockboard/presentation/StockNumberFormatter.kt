@@ -6,6 +6,10 @@ import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 object StockNumberFormatter {
-    fun formatCount(value: BigDecimal?): String =
-        DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US)).format(value)
+    fun formatCount(value: BigDecimal?): String {
+        return if (value == null) "-" else DecimalFormat(
+            "#,##0",
+            DecimalFormatSymbols(Locale.US)
+        ).format(value)
+    }
 }
