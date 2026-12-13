@@ -7,9 +7,8 @@ import java.util.Locale
 
 object StockNumberFormatter {
     fun formatCount(value: BigDecimal?): String {
-        return if (value == null) "-" else DecimalFormat(
-            "#,##0",
-            DecimalFormatSymbols(Locale.US)
-        ).format(value)
+        return if (value == null) "-" else COUNT_FORMAT.format(value)
     }
+
+    private val COUNT_FORMAT = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US))
 }
