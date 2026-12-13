@@ -2,6 +2,11 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme"
+        android:title="@string/action_theme"
+        app:showAsAction="always"/>
+    <item
         android:id="@+id/action_sort"
         android:icon="@drawable/ic_filter_list"
         android:title="@string/action_sort"

@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -17,6 +18,7 @@ import dev.milk.twsestockboard.TwseStockBoardApplication
 import dev.milk.twsestockboard.databinding.FragmentStockListBinding
 import dev.milk.twsestockboard.domain.SortOrder
 import dev.milk.twsestockboard.domain.Stock
+import dev.milk.twsestockboard.theme.ThemeMode
 import kotlinx.coroutines.launch
 
 class StockListFragment : Fragment() {
@@ -45,11 +47,16 @@ class StockListFragment : Fragment() {
         binding.recyclerStocks.adapter = adapter
         binding.btnRetry.setOnClickListener { viewModel.onEvent(StockListEvent.Retry) }
         binding.toolbar.setOnMenuItemClickListener { item ->
-            if (item.itemId == R.id.action_sort) {
-                SortBottomSheet().show(childFragmentManager, "sort")
-                true
-            } else {
-                false
+            when (item.itemId) {
+                R.id.action_sort -> {
+                    SortBottomSheet().show(childFragmentManager, "sort"); true
+                }
+
+                R.id.action_theme -> {
+                    showThemeDialog(); true
+                }
+
+                else -> false
             }
         }
 
@@ -99,6 +106,27 @@ class StockListFragment : Fragment() {
             .setOnDismissListener {
                 valuationDialog = null
                 viewModel.onEvent(StockListEvent.ValuationDismissed)
+            }
+            .show()
+    }
+
+    private fun showThemeDialog() {
+        val themeStore =
+            (requireActivity().application as TwseStockBoardApplication).container.themeStore
+        val modes = ThemeMode.entries
+        val labels = arrayOf(
+            getString(R.string.theme_system),
+            getString(R.string.theme_light),
+            getString(R.string.theme_dark)
+        )
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.action_theme)
+            .setSingleChoiceItems(labels, modes.indexOf(themeStore.load())) { dialog, which ->
+                val mode = modes[which]
+                themeStore.save(mode)
+                dialog.dismiss()
+                AppCompatDelegate.setDefaultNightMode(mode.nightMode)
             }
             .show()
     }
