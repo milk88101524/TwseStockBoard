@@ -100,7 +100,7 @@
 
 ## 深淺色設定 — `ThemeModeTest`
 
-- [ ] 59. 沒存過設定（null）：跟隨系統 — `missing theme falls back to system`
+- [x] 59. 沒存過設定（null）：跟隨系統 — `missing theme falls back to system`：`entries.find { it.name == key } ?: SYSTEM` (`a6ce839`, `ca97164`)
 - [ ] 60. 存過的設定讀得回來 — `stored theme is restored`：`"DARK"` → `DARK`
 - [ ] 61. 不認得的值：跟隨系統 — `unknown theme falls back to system`
 
