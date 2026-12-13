@@ -78,3 +78,7 @@ API 的數值都是字串，缺值是 `""`。`PriceParser` 用 `toBigDecimalOrNu
 ## 2026-12-13 不用 Paging，一次載入全部資料
 
 實際打過三支 API（2026-12-13）：`STOCK_DAY_ALL` 1,399 筆、約 324 KB；`BWIBBU_ALL` 1,085 筆、約 117 KB；`STOCK_DAY_AVG_ALL` 28,571 筆、約 3.2 MB（其中 27,340 筆是 6 碼的權證，合併時以 `STOCK_DAY_ALL` 為主，權證不會出現在列表）。三支都是一次回傳全部，沒有分頁參數（加上 `page`、`limit` 回傳的內容完全一樣）。所以 Paging 沒有可以「分批向伺服器要」的來源，資料下載完就全部在記憶體裡；排序要看完整的列表才排得出來；畫面上 RecyclerView 本來就只建立看得到的那幾張卡片，1,399 筆不會有效能問題。放棄：Paging 3（要把記憶體裡的 list 包成 `PagingSource`，換排序時還要 invalidate，多了一層複雜度卻沒有好處）。如果之後 API 改成分頁回傳，或改成本地資料庫加分頁讀取，才需要重新考慮。
+
+## 2026-12-13 App 內可以切換深淺色：跟隨系統、淺色、深色三選一
+
+Toolbar 多一個 icon，點了跳出單選 dialog，三個選項：跟隨系統（預設）、淺色、深色。選了之後用 `AppCompatDelegate.setDefaultNightMode` 套用，並存進 `SharedPreferences`，App 啟動時在 `Application.onCreate` 讀出來再套用一次（`setDefaultNightMode` 只在這次執行期間有效）。設定存成 enum 的名稱，讀的時候遇到沒存過或不認得的值（例如舊版本留下的、被改壞的）一律當成跟隨系統，這段有單元測試。為什麼：題目的加分項是 dark mode，跟著系統切換已經支援，但 App 內切換讓使用者不用離開 App，錄影示範也直接；做成三選一而不是深淺開關，使用者才回得到「跟隨系統」。`ThemeMode` 和 `ThemeStore` 放在獨立的 `theme` package：它們是 App 的設定，用到 Android 的 `AppCompatDelegate` 和 `SharedPreferences`，不屬於 domain，也跟股票資料無關。放棄：DataStore（非同步，App 啟動時要在第一個畫面出現前就決定主題，`SharedPreferences` 同步讀取比較單純，只存一個值也用不到 DataStore 的好處）；選擇 dialog 放進 ViewModel 的 state（選完 Activity 就會重建，dialog 本來就會關，不需要撐過轉向）。

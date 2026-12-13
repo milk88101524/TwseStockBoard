@@ -98,6 +98,12 @@
 - [x] 57. 平盤不加符號 — `zero change has no sign`：`0.0000` → `0.00`：用 `signum()` 判斷 0，不用 `==`（BigDecimal 的 equals 會比較小數位數）(`bbe8e49`, `ccd7ed8`)
 - [x] 58. 漲跌缺值（null）顯示 `-` — `missing change shows a dash` (`4fb2969`, `ffe56af`)
 
+## 深淺色設定 — `ThemeModeTest`
+
+- [ ] 59. 沒存過設定（null）：跟隨系統 — `missing theme falls back to system`
+- [ ] 60. 存過的設定讀得回來 — `stored theme is restored`：`"DARK"` → `DARK`
+- [ ] 61. 不認得的值：跟隨系統 — `unknown theme falls back to system`
+
 ## UI 測試（不做）
 
 原本規劃的第 41–47 項（列表顯示、紅綠字、bottom sheet、alert、loading、錯誤畫面）不寫自動化 UI 測試。判斷邏輯都放在 domain 和 ViewModel，已由單元測試涵蓋；畫面改用手動驗證（錄製操作影片時逐項確認）。
