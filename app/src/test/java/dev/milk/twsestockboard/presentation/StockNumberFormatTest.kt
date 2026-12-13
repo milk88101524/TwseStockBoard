@@ -31,4 +31,9 @@ class StockNumberFormatTest {
     fun `zero change has no sign`() {
         assertEquals("0.00", formatChange(BigDecimal("0.0000")))
     }
+
+    @Test
+    fun `missing change shows a dash`() {
+        assertEquals("-", formatChange(null))
+    }
 }

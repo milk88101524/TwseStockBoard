@@ -12,6 +12,6 @@ object StockNumberFormatter {
 
     fun formatCount(value: BigDecimal?): String = value?.let { COUNT_FORMAT.format(it) } ?: "-"
 
-    fun formatChange(value: BigDecimal): String =
-        if (value.signum() == 0) ZERO_CHANGE_FORMAT.format(value) else CHANGE_FORMAT.format(value)
+    fun formatChange(value: BigDecimal?): String =
+        if (value?.signum() == 0) ZERO_CHANGE_FORMAT.format(value) else CHANGE_FORMAT.format(value)
 }
