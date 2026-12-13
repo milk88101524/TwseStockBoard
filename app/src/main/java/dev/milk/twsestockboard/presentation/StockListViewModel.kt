@@ -16,10 +16,6 @@ class StockListViewModel(
     private val repo: StockRepository,
     private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
-    companion object {
-        private const val KEY_SORT_ORDER = "sort_order"
-    }
-
     private val _uiState = MutableStateFlow<StockListUiState>(StockListUiState.Loading)
     val uiState: StateFlow<StockListUiState> = _uiState.asStateFlow()
     private var sortOrder: SortOrder
@@ -83,5 +79,9 @@ class StockListViewModel(
         _uiState.update { state ->
             if (state is StockListUiState.Success) transform(state) else state
         }
+    }
+
+    companion object {
+        private const val KEY_SORT_ORDER = "sort_order"
     }
 }
