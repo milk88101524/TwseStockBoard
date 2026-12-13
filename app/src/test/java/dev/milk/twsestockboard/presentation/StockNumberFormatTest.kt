@@ -15,4 +15,9 @@ class StockNumberFormatTest {
     fun `missing count shows a dash`() {
         assertEquals("-", formatCount(null))
     }
+
+    @Test
+    fun `formats change with two decimals`() {
+        assertEquals("-0.85", StockNumberFormatter.formatChange(BigDecimal("-0.8500")))
+    }
 }

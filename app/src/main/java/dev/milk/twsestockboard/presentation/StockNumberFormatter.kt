@@ -10,5 +10,7 @@ object StockNumberFormatter {
         return if (value == null) "-" else COUNT_FORMAT.format(value)
     }
 
+    fun formatChange(value: BigDecimal): String = ""
+
     private val COUNT_FORMAT = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US))
 }
