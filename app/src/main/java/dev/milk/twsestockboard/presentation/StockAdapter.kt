@@ -33,16 +33,16 @@ class StockAdapter(
         fun bind(stock: Stock) {
             binding.textCode.text = stock.code
             binding.textName.text = stock.name
-            binding.textChange.text = ValuationFormatter.format(stock.change)
-            binding.textTransaction.text = ValuationFormatter.format(stock.transaction)
+            binding.textChange.text = StockNumberFormatter.formatChange(stock.change)
+            binding.textTransaction.text = StockNumberFormatter.formatCount(stock.transaction)
             binding.textClosingPrice.text = ValuationFormatter.format(stock.closingPrice)
             binding.textHighestPrice.text = ValuationFormatter.format(stock.highestPrice)
             binding.textLowestPrice.text = ValuationFormatter.format(stock.lowestPrice)
             binding.textMonthlyAveragePrice.text =
                 ValuationFormatter.format(stock.monthlyAveragePrice)
             binding.textOpeningPrice.text = ValuationFormatter.format(stock.openingPrice)
-            binding.textTradeValue.text = ValuationFormatter.format(stock.tradeValue)
-            binding.textTradeVolume.text = ValuationFormatter.format(stock.tradeVolume)
+            binding.textTradeValue.text = StockNumberFormatter.formatCount(stock.tradeValue)
+            binding.textTradeVolume.text = StockNumberFormatter.formatCount(stock.tradeVolume)
 
             binding.textClosingPrice.setTextColor(
                 colorOf(PriceTrend.of(stock.closingPrice, stock.monthlyAveragePrice))
