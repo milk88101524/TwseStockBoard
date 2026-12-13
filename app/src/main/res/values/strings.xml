@@ -14,4 +14,6 @@
     <string name="action_sort">排序</string>
     <string name="sort_code_descending">依股票代號降序</string>
     <string name="sort_code_ascending">依股票代號升序</string>
+    <string name="valuation_message">本益比：%1$s\n殖利率：%2$s\n股價淨值比：%3$s</string>
+    <string name="action_close">關閉</string>
 </resources>
