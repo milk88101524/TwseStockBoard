@@ -95,7 +95,7 @@
 - [x] 54. 數量缺值（null）顯示 `-` — `missing count shows a dash` (`45f2ea8`, `5daa318`)
 - [x] 55. 漲跌價差顯示到小數 2 位 — `formats change with two decimals`：`-0.8500` → `-0.85` (`f63c568`, `5085800`)
 - [x] 56. 上漲加 `+` 號（見 decisions）— `positive change has a plus sign`：`5.0000` → `+5.00`：格式字串 `"+0.00;-0.00"` (`4904f11`, `dc93df7`)
-- [ ] 57. 平盤不加符號 — `zero change has no sign`：`0.0000` → `0.00`
+- [x] 57. 平盤不加符號 — `zero change has no sign`：`0.0000` → `0.00`：用 `signum()` 判斷 0，不用 `==`（BigDecimal 的 equals 會比較小數位數）(`bbe8e49`, `ccd7ed8`)
 - [ ] 58. 漲跌缺值（null）顯示 `-` — `missing change shows a dash`
 
 ## UI 測試（不做）
