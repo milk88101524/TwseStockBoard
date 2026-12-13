@@ -89,6 +89,15 @@
 - [x] 51. 伺服器回非 2xx（例如 500）：丟出 `IOException` — `server error throws io exception`：Ktor 版 (`665f195`, `755a348`)，Retrofit 版 (`5517a9a`, `63f4c62`)
 - [x] 52. 回應不是合法 JSON：丟出 `IOException` — `malformed json throws io exception`：Ktor 版 (`22beed4`, `142d848`)，Retrofit 版 (`5517a9a`, `a4db9c5`)
 
+## 卡片數字格式 — `StockNumberFormatTest`
+
+- [ ] 53. 成交筆數、股數、金額加千分位 — `formats a count with thousands separators`：`7549218` → `7,549,218`
+- [ ] 54. 數量缺值（null）顯示 `-` — `missing count shows a dash`
+- [ ] 55. 漲跌價差顯示到小數 2 位 — `formats change with two decimals`：`-0.8500` → `-0.85`
+- [ ] 56. 上漲加 `+` 號（見 decisions）— `positive change has a plus sign`：`5.0000` → `+5.00`
+- [ ] 57. 平盤不加符號 — `zero change has no sign`：`0.0000` → `0.00`
+- [ ] 58. 漲跌缺值（null）顯示 `-` — `missing change shows a dash`
+
 ## UI 測試（不做）
 
 原本規劃的第 41–47 項（列表顯示、紅綠字、bottom sheet、alert、loading、錯誤畫面）不寫自動化 UI 測試。判斷邏輯都放在 domain 和 ViewModel，已由單元測試涵蓋；畫面改用手動驗證（錄製操作影片時逐項確認）。
