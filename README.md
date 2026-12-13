@@ -2,7 +2,7 @@
 
 用臺灣證券交易所 OpenAPI 做的上市股票看板：列出所有上市個股當日的成交資訊，依股票代號排序，點卡片可以看本益比、殖利率、股價淨值比。
 
-- 操作影片：（待補，YouTube 非公開連結）
+- 操作影片：https://youtu.be/w0Ilkhe4O30
 - 資料來源：[臺灣證券交易所 OpenAPI](https://openapi.twse.com.tw/)
 
 ## 截圖
