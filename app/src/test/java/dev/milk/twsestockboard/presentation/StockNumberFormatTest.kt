@@ -26,4 +26,9 @@ class StockNumberFormatTest {
     fun `positive change has a plus sign`() {
         assertEquals("+5.00", formatChange(BigDecimal("5.0000")))
     }
+
+    @Test
+    fun `zero change has no sign`() {
+        assertEquals("0.00", formatChange(BigDecimal("0.0000")))
+    }
 }
