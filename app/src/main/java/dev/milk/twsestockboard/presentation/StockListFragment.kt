@@ -13,6 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import dev.milk.twsestockboard.R
 import dev.milk.twsestockboard.TwseStockBoardApplication
 import dev.milk.twsestockboard.databinding.FragmentStockListBinding
+import dev.milk.twsestockboard.domain.SortOrder
 import kotlinx.coroutines.launch
 
 class StockListFragment : Fragment() {
@@ -21,6 +22,7 @@ class StockListFragment : Fragment() {
     private val viewModel: StockListViewModel by viewModels {
         (requireActivity().application as TwseStockBoardApplication).container.stockListViewModelFactory
     }
+    private var renderedSortOrder: SortOrder? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -56,7 +58,13 @@ class StockListFragment : Fragment() {
                     // error
                     binding.layoutError.isVisible = state is StockListUiState.Error
 
-                    if (state is StockListUiState.Success) adapter.submitList(state.stocks)
+                    if (state is StockListUiState.Success) {
+                        val sortChanged = renderedSortOrder != null && renderedSortOrder != state.sortOrder
+                        adapter.submitList(state.stocks) {
+                            if (sortChanged) binding.recyclerStocks.scrollToPosition(0)
+                        }
+                        renderedSortOrder = state.sortOrder
+                    }
                 }
             }
         }
