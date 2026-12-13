@@ -39,7 +39,8 @@ class StockListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val adapter = StockAdapter { stock -> viewModel.onEvent(StockListEvent.StockClicked(stock)) }
+        val adapter =
+            StockAdapter { stock -> viewModel.onEvent(StockListEvent.StockClicked(stock)) }
 
         binding.recyclerStocks.adapter = adapter
         binding.btnRetry.setOnClickListener { viewModel.onEvent(StockListEvent.Retry) }
@@ -63,9 +64,10 @@ class StockListFragment : Fragment() {
                     binding.layoutError.isVisible = state is StockListUiState.Error
 
                     if (state is StockListUiState.Success) {
-                        val sortChanged = renderedSortOrder != null && renderedSortOrder != state.sortOrder
+                        val sortChanged =
+                            renderedSortOrder != null && renderedSortOrder != state.sortOrder
                         adapter.submitList(state.stocks) {
-                            if (sortChanged) binding.recyclerStocks.scrollToPosition(0)
+                            if (sortChanged) _binding?.recyclerStocks?.scrollToPosition(0)
                         }
                         renderedSortOrder = state.sortOrder
                         renderValuation(state.selectedStock)
