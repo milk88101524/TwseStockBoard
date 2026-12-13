@@ -11,4 +11,7 @@
     <string name="label_trade_value">成交金額</string>
     <string name="error_load_failed">無法取得資料，請稍後再試</string>
     <string name="action_retry">重試</string>
+    <string name="action_sort">排序</string>
+    <string name="sort_code_descending">依股票代號降序</string>
+    <string name="sort_code_ascending">依股票代號升序</string>
 </resources>

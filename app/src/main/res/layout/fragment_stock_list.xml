@@ -9,7 +9,10 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:title="@string/app_name"></com.google.android.material.appbar.MaterialToolbar>
+        app:title="@string/app_name"
+        app:menu="@menu/menu_stock_list">
+
+    </com.google.android.material.appbar.MaterialToolbar>
 
     <FrameLayout
         android:layout_width="match_parent"

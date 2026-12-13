@@ -10,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import dev.milk.twsestockboard.R
 import dev.milk.twsestockboard.TwseStockBoardApplication
 import dev.milk.twsestockboard.databinding.FragmentStockListBinding
 import kotlinx.coroutines.launch
@@ -36,6 +37,14 @@ class StockListFragment : Fragment() {
 
         binding.recyclerStocks.adapter = adapter
         binding.btnRetry.setOnClickListener { viewModel.onEvent(StockListEvent.Retry) }
+        binding.toolbar.setOnMenuItemClickListener { item ->
+            if (item.itemId == R.id.action_sort) {
+                SortBottomSheet().show(childFragmentManager, "sort")
+                true
+            } else {
+                false
+            }
+        }
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
